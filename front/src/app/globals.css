@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  /* Logical properties (ps/pe/ms/me/start/end) are used throughout;
+     this base just normalises spacing for RTL/LTR parity. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, "Estedad", "Vazirmatn", sans-serif;
+}

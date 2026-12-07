@@ -1,0 +1,20 @@
+{
+  "common": {
+    "siteName": "Lamahat",
+    "tagline": "Open source, freely shared."
+  },
+  "home": {
+    "title": "Lamahat",
+    "intro": "A multilingual blog and open-source donation hub by Amir Masoud Hosseini.",
+    "readBlog": "Read the blog",
+    "support": "Support the work"
+  },
+  "support": {
+    "title": "Support Open Source",
+    "philosophyHeading": "The Philosophy of Open Source",
+    "philosophyBody": "Software should be free to use, study, share, and improve. Lamahat distributes its projects — Lesan, Hawra, and Pejvak — at no cost.",
+    "contributionHeading": "Contribution Links",
+    "contributionBody": "If this work helps you, consider supporting it.",
+    "cta": "Donate"
+  }
+}
