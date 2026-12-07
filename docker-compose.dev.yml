@@ -1,0 +1,53 @@
+# ── Lamahat · Development compose ─────────────────────────────────────
+# Hot-reload friendly: source bind-mounts, dev tasks, exposed ports.
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data_dev:/data/db
+    networks: [lamahat]
+
+  backend:
+    image: deno:2
+    working_dir: /app
+    command: deno task bc-dev
+    environment:
+      - LESAN_PORT=1410
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=lamahat
+    env_file:
+      - .env.backend
+    volumes:
+      - ./back:/app
+      - deno_cache_dev:/root/.cache/deno
+    ports:
+      - "1410:1410"
+    depends_on:
+      - mongo
+    networks: [lamahat]
+
+  frontend:
+    image: node:22
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install && pnpm dev"
+    env_file:
+      - .env.frontend
+    volumes:
+      - ./front:/app
+      - front_node_modules_dev:/app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks: [lamahat]
+
+volumes:
+  mongo_data_dev:
+  deno_cache_dev:
+  front_node_modules_dev:
+
+networks:
+  lamahat:
+    driver: bridge

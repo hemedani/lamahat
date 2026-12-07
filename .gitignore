@@ -1,0 +1,42 @@
+# ── Dependencies ─────────────────────────────────
+node_modules/
+front/node_modules/
+back/vendor/
+.deno/
+
+# ── Build output ─────────────────────────────────
+front/.next/
+front/out/
+front/.swc/
+dist/
+build/
+
+# ── Environment & secrets ────────────────────────
+.env
+.env.local
+.env.*.local
+# Committed placeholder files live at root as .env.backend / .env.frontend.
+# Real secrets are injected via Docker/compose and never committed.
+
+# ── Databases & uploads ──────────────────────────
+mongo-data/
+back/uploads/
+*.db
+*.sqlite
+
+# ── Logs & caches ────────────────────────────────
+*.log
+npm-debug.log*
+deno.lock.tmp
+front/next-env.d.ts
+.tsbuildinfo
+*.tsbuildinfo
+
+# ── Editor / OS ──────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Ad-hoc / throwaway scripts (never part of the product) ──
+ignore-scripts/

@@ -1,0 +1,48 @@
+# ── Lamahat · Production compose ──────────────────────────────────────
+# Build-oriented, restart-always, no bind-mount source overrides.
+services:
+  mongo:
+    image: mongo:7
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+    networks: [lamahat]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - .env.backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [lamahat]
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://lamahat.ir}
+    restart: always
+    env_file:
+      - .env.frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks: [lamahat]
+
+volumes:
+  mongo_data:
+
+networks:
+  lamahat:
+    driver: bridge
