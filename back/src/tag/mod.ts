@@ -1,5 +1,15 @@
-import { registerCrudStub } from "../_crudStub.ts";
+import { addSetup } from "./add/mod.ts";
+import { countSetup } from "./count/mod.ts";
+import { getSetup } from "./get/mod.ts";
+import { getsSetup } from "./gets/mod.ts";
+import { removeSetup } from "./remove/mod.ts";
+import { updateSetup } from "./update/mod.ts";
 
-/** Tag acts. No owning relations → no updateRelations. */
-export const tagSetup = () =>
-  registerCrudStub("tag", { writeRoles: ["Admin"] });
+export const tagSetup = () => {
+  addSetup();
+  getSetup();
+  getsSetup();
+  updateSetup();
+  removeSetup();
+  countSetup();
+};
