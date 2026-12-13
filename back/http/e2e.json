@@ -1,0 +1,196 @@
+[
+  {
+    "id": "setup-create-first-admin",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"user\", \"act\": \"createFirstAdmin\", \"details\": {\"set\": {\"email\": \"admin@lamahat.ir\", \"password\": \"password123\", \"displayName\": \"Lamahat Admin\"}, \"get\": {\"token\": 1, \"user\": {\"_id\": 1, \"role\": 1}}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "adminId",
+        "value": "[body][user][_id]"
+      }
+    ]
+  },
+  {
+    "id": "setup-login-admin",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"user\", \"act\": \"login\", \"details\": {\"set\": {\"email\": \"admin@lamahat.ir\", \"password\": \"password123\"}, \"get\": {\"token\": 1, \"user\": {\"_id\": 1, \"role\": 1}}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "token",
+        "value": "[body][token]"
+      },
+      {
+        "key": "adminId",
+        "value": "[body][user][_id]"
+      }
+    ]
+  },
+  {
+    "id": "setup-register-reader",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"user\", \"act\": \"register\", \"details\": {\"set\": {\"email\": \"reader-e2e@lamahat.ir\", \"password\": \"password123\", \"displayName\": \"Reader\"}, \"get\": {\"token\": 1, \"user\": {\"_id\": 1, \"role\": 1}}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "readerToken",
+        "value": "[body][token]"
+      }
+    ]
+  },
+  {
+    "id": "authz-reader-category-add",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{readerToken}\"}, \"body\": {\"service\": \"main\", \"model\": \"category\", \"act\": \"add\", \"details\": {\"set\": {\"name\": {\"en\": \"Denied\", \"fa\": \"رد شده\"}}, \"get\": {\"_id\": 1}}}}",
+    "repeat": 1,
+    "captures": [],
+    "expectedFailure": {
+      "message": "You can't do this"
+    }
+  },
+  {
+    "id": "authz-notoken-category-add",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"category\", \"act\": \"add\", \"details\": {\"set\": {\"name\": {\"en\": \"NoToken\"}}, \"get\": {\"_id\": 1}}}}",
+    "repeat": 1,
+    "captures": [],
+    "expectedFailure": {
+      "message": "token"
+    }
+  },
+  {
+    "id": "neg-duplicate-register",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"user\", \"act\": \"register\", \"details\": {\"set\": {\"email\": \"reader-e2e@lamahat.ir\", \"password\": \"password123\"}, \"get\": {\"token\": 1}}}}",
+    "repeat": 1,
+    "captures": [],
+    "expectedFailure": {
+      "message": "already exists"
+    }
+  },
+  {
+    "id": "gen-category",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"category\", \"act\": \"add\", \"details\": {\"set\": {\"name\": {\"en\": \"Development\", \"fa\": \"توسعه\", \"ar\": \"تطوير\"}}, \"get\": {\"_id\": 1, \"slug\": 1}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "catId",
+        "value": "[body][_id]"
+      }
+    ]
+  },
+  {
+    "id": "gen-tag-1",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"tag\", \"act\": \"add\", \"details\": {\"set\": {\"name\": \"lesan\"}, \"get\": {\"_id\": 1, \"slug\": 1}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "tagId1",
+        "value": "[body][_id]"
+      }
+    ]
+  },
+  {
+    "id": "gen-tag-2",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"tag\", \"act\": \"add\", \"details\": {\"set\": {\"name\": \"open-source\"}, \"get\": {\"_id\": 1, \"slug\": 1}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "tagId2",
+        "value": "[body][_id]"
+      }
+    ]
+  },
+  {
+    "id": "gen-post",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"add\", \"details\": {\"set\": {\"selected_language\": \"en\", \"title\": {\"en\": \"Lesan framework\", \"fa\": \"لسان\"}, \"body\": {\"en\": \"intro\", \"fa\": \"مقدمه\"}, \"categoryId\": \"{catId}\", \"tagIds\": [\"{tagId1}\", \"{tagId2}\"]}, \"get\": {\"_id\": 1, \"slug\": 1, \"status\": 1, \"category\": {\"slug\": 1}, \"tags\": {\"name\": 1}}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "postId",
+        "value": "[body][_id]"
+      },
+      {
+        "key": "postSlug",
+        "value": "[body][slug]"
+      }
+    ]
+  },
+  {
+    "id": "post-gets-draft-hidden",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"gets\", \"details\": {\"set\": {\"page\": 1, \"limit\": 50}, \"get\": {\"slug\": 1, \"status\": 1}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "post-update",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"update\", \"details\": {\"set\": {\"_id\": \"{postId}\", \"title\": {\"en\": \"Lesan v2\", \"fa\": \"لسان\"}}, \"get\": {\"slug\": 1, \"title\": 1}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "post-updateRelations-clear-tags",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"updateRelations\", \"details\": {\"set\": {\"_id\": \"{postId}\", \"tagIds\": []}, \"get\": {\"tags\": {\"name\": 1}}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "post-publish",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"publish\", \"details\": {\"set\": {\"_id\": \"{postId}\"}, \"get\": {\"status\": 1, \"publishedAt\": 1}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "post-gets-published",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"gets\", \"details\": {\"set\": {\"page\": 1, \"limit\": 50}, \"get\": {\"slug\": 1, \"status\": 1}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "firstSlug",
+        "value": "[body][0][slug]"
+      }
+    ]
+  },
+  {
+    "id": "post-getBySlug",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"getBySlug\", \"details\": {\"set\": {\"slug\": \"{postSlug}\"}, \"get\": {\"slug\": 1, \"title\": 1}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "post-count",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"count\", \"details\": {\"set\": {}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "category-get-reverse",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"category\", \"act\": \"get\", \"details\": {\"set\": {\"_id\": \"{catId}\"}, \"get\": {\"slug\": 1, \"posts\": {\"slug\": 1}}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "gen-donationlink",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"donationLink\", \"act\": \"add\", \"details\": {\"set\": {\"key\": \"e2e-link\", \"url\": \"https://lamahat.ir/donate\", \"provider\": \"card\", \"title\": {\"en\": \"Support\", \"fa\": \"حمایت\", \"ar\": \"ادعم\"}, \"description\": {\"en\": \"Back the work\", \"fa\": \"از ما حمایت کنید\", \"ar\": \"ادعمنا\"}, \"order\": 1}, \"get\": {\"_id\": 1, \"key\": 1}}}}",
+    "repeat": 1,
+    "captures": [
+      {
+        "key": "dlId",
+        "value": "[body][_id]"
+      }
+    ]
+  },
+  {
+    "id": "donationlink-gets-public",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"service\": \"main\", \"model\": \"donationLink\", \"act\": \"gets\", \"details\": {\"set\": {\"page\": 1, \"limit\": 10}, \"get\": {\"key\": 1, \"order\": 1}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "teardown-post-remove",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"blogPost\", \"act\": \"remove\", \"details\": {\"set\": {\"_id\": \"{postId}\"}}}}",
+    "repeat": 1,
+    "captures": []
+  },
+  {
+    "id": "teardown-category-remove",
+    "bodyHeaders": "{\"headers\": {\"Content-Type\": \"application/json\", \"token\": \"{token}\"}, \"body\": {\"service\": \"main\", \"model\": \"category\", \"act\": \"remove\", \"details\": {\"set\": {\"_id\": \"{catId}\"}}}}",
+    "repeat": 1,
+    "captures": []
+  }
+]
