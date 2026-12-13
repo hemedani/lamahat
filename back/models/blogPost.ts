@@ -1,62 +1,75 @@
 /**
- * BlogPost — Core content unit of the Lamahat blog.
+ * BlogPost — the core content unit of the Lamahat blog.
  *
- * Multilingual article. `slug` is globally unique; `selected_language` records the
- * author's primary writing language. Title/summary/body carry per-locale variants.
- *
- * Pure fields: slug, selected_language, status, title*, summary*, body*, publishedAt
- * Relations (OWNING side — one-directional): category (single), tags (multiple)
+ * Multilingual article stored as localized sub-objects (`title`/`summary`/`body`
+ * each `{ fa, en, ar }`). `slug` is globally unique; `selected_language` records
+ * the author's primary language (the fallback when a locale is empty).
  *
  * ── One-directional relation rule ──────────────────────────────────────────
- * Relations are declared ONLY here, on the owning model, via `relatedRelations`.
- * `category` and `tag` must NOT declare a reverse `posts` relation.
+ * This model OWNS both relations. `category` and `tag` are relation TARGETS and
+ * declare NO reverse — Lesan auto-creates `category.posts` / `tag.posts` from the
+ * `relatedRelations` below.
  */
-import type { Lesan } from "../deps.ts";
-import { array, object, optional, string, type RelationDataType } from "../deps.ts";
-import { createUpdateAt } from "../utils/mod.ts";
 import { coreApp } from "../mod.ts";
-
-/** Per-locale text variant container. */
-const localizedText = () =>
-  object({
-    en: optional(string()),
-    fa: optional(string()),
-    ar: optional(string()),
-  });
+import {
+  defaulted,
+  enums,
+  optional,
+  type RelationDataType,
+  type RelationSortOrderType,
+  string,
+} from "lesan";
+import { createUpdateAt } from "../utils/createUpdateAt.ts";
+import { localizedText } from "./localized.ts";
+import { category_excludes, tag_excludes } from "./excludes.ts";
 
 export const blogPost_pure = {
-  slug: string(), // unique index — see newBlogPost()
-  selected_language: string(), // 'en' | 'fa' | 'ar' — primary language of the post
-  status: optional(string()), // 'draft' | 'published'
-  title: localizedText(),
-  summary: localizedText(),
-  body: localizedText(),
-  coverImage: optional(string()),
-  publishedAt: optional(string()),
+  slug: string(), // unique index — see blogPosts()
+  selected_language: defaulted(enums(["en", "fa", "ar"]), "fa"),
+  status: defaulted(enums(["draft", "published"]), "draft"),
+  title: localizedText,
+  summary: optional(localizedText),
+  body: localizedText,
+  coverImage: optional(string()), // remote URL / upload path
+  publishedAt: optional(string()), // ISO string
   ...createUpdateAt,
 };
 
 export const blogPost_relations = {
-  // Single owning relation → Category. No reverse on Category.
+  // Single owning relation → Category (embedded in the post document).
   category: {
     schemaName: "category",
     type: "single" as RelationDataType,
     optional: true,
+    excludes: category_excludes,
+    relatedRelations: {
+      posts: {
+        type: "multiple" as RelationDataType,
+        limit: 50,
+        sort: { field: "_id", order: "desc" as RelationSortOrderType },
+      },
+    },
   },
-  // Multiple owning relation → Tag. No reverse on Tag.
+  // Multiple owning relation → Tag.
   tags: {
     schemaName: "tag",
     type: "multiple" as RelationDataType,
     optional: true,
+    excludes: tag_excludes,
+    relatedRelations: {
+      posts: {
+        type: "multiple" as RelationDataType,
+        limit: 50,
+        sort: { field: "_id", order: "desc" as RelationSortOrderType },
+      },
+    },
   },
 };
 
-export const newBlogPost = () =>
-  (coreApp as Lesan).odm.newModel("blogPost", blogPost_pure, blogPost_relations, {
+export const blogPosts = () =>
+  coreApp.odm.newModel("blogPost", blogPost_pure, blogPost_relations, {
     createIndex: {
-      indexSpec: {
-        slug: 1,
-      },
-      unique: true,
+      indexSpec: { slug: 1 },
+      options: { unique: true },
     },
   });
