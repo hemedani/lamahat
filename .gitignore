@@ -21,6 +21,7 @@ build/
 # ── Databases & uploads ──────────────────────────
 mongo-data/
 back/uploads/
+back/declarations/
 *.db
 *.sqlite
 
