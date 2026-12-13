@@ -23,13 +23,13 @@ minor step lands. Edit in place; supersede decisions by appending dated notes.
 
 ## Phase 1 — Backend domain build-out
 
-- [ ] Finalise Lesan model fields & validation (multilingual title/summary/body on `BlogPost`)
-- [ ] Implement one-directional relations: `BlogPost` → `Category` (single), `BlogPost` → `Tag` (multiple)
-- [ ] Unique `slug` index + `selected_language` handling on `BlogPost`
-- [ ] `DonationLink` multilingual description fields + ordering/visibility
-- [ ] Auth: user/role model, JWT session setup, `setTokens`/`setUser`/`grantAccess` preAct chain
-- [ ] `gen-types` task wiring → emit `ReqType` declarations consumed by the frontend
-- [ ] Seed script for categories, tags, donation links (in `ignore-scripts/`)
+- [x] Finalise Lesan model fields & validation (multilingual title/summary/body on `BlogPost`)
+- [x] Implement one-directional relations: `BlogPost` → `Category` (single), `BlogPost` → `Tag` (multiple)
+- [x] Unique `slug` index + `selected_language` handling on `BlogPost`
+- [x] `DonationLink` multilingual description fields + ordering/visibility
+- [x] Auth: user/role model, JWT session setup, `setTokens`/`setUser`/`grantAccess` preAct chain
+- [x] `gen-types` task wiring → emit `ReqType` declarations consumed by the frontend
+- [x] Seed script for donation links + first admin (idempotent, `deno task seed`)
 - [ ] HTTP smoke suite (`.hurl`) against dev backend
 
 ## Phase 2 — Frontend product surfaces

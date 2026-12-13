@@ -184,7 +184,7 @@ export const addSetup = () =>
   coreApp.acts.setAct({
     schema: "blogPost",
     actName: "add",
-    validationRunType: "create",       // or "update"
+    validationRunType: "create",       // "create" | "assert" (0.2.4 has no "update")
     validator: addValidator(),
     preAct: [setTokens, setUser, grantAccess([{ roles: ["Author", "Admin"] }])],
     fn: addFn,
@@ -214,7 +214,7 @@ export const addFn: ActFn = async (body) => {
 };
 ```
 
-- `validationRunType: "create"` runs the create half of the validator; `"update"` runs the update half.
+- `validationRunType` in Lesan 0.2.4 accepts only `"create"` or `"assert"` — there is no `"update"`; use `"create"` for update acts and enforce partial rules with `optional()`.
 - `preAct` is the auth chain, executed in order; each may throw. Public acts (`login`, public `gets`)
   omit `setUser`/`grantAccess`; a read that is public yet elevates a token-holder uses `optionalAuth`.
 - An act with a side effect on another model still registers under **its own** schema; it imports the
@@ -339,6 +339,25 @@ const { user }: MyContext = coreApp.contextFns.getContextModel() as MyContext;
   `.replace(/:/g, ": ")` over string values. Don't put a `:`-bearing command in an error message, and
   prefer task names without a colon.
 
+### 3.10 HTTP transport & testing (verified)
+
+- **Endpoint form:** Lesan 0.2.4 accepts ONLY `POST /lesan` with a
+  `{ service, model, act, details: { set, get } }` body. The `/model/act` path form used by older
+  sibling projects returns HTTP 501 ("Expected POST to /lesan"). `service` defaults to `"main"`.
+- **Auth header:** JWT goes in the `token` header, **no `Bearer`**. In a hurl file write
+  `token: {{token}}` — **not** `token: "{{token}}"`; the surrounding quotes are sent literally and
+  break JWT verification.
+- **Status codes:** success = `HTTP 200`; any thrown error (validation, authz, missing token) =
+  `HTTP 501` with `{ success: false, body: { message } }`.
+- **Computed responses** (`login`/`register` return `{ token, user }`): the validator's `get` must be
+  `optional(object({ token: optional(enums([0, 1])), user: optional(selectStruct("user", 1)) }))`,
+  not a bare `selectStruct` — otherwise `get.token` is rejected as type `never`.
+- **Suites:** `http/e2e.hurl` (`deno task test:http`) and `http/e2e.json` (playground collection,
+  `deno task test:e2e` via `ignore-scripts/_run_e2e.py`). Both are **self-contained** — they call
+  `user.createFirstAdmin` first, so no `deno task seed` is needed. Re-runs need a **fresh database**
+  (fixed emails collide on the unique index and `createFirstAdmin` refuses once an admin exists).
+  Entries prefixed `authz-`/`neg-` are expected failures.
+
 ---
 
 ## 4. One-directional relations — the rule in full
@@ -421,7 +440,8 @@ patterns — do not mix them up:
 
 | Model | Key pure fields | Relations (owning side) | Acts |
 |---|---|---|---|
-| `blogPost` | `slug` (unique), `selected_language`, `status`, localized `title`/`summary`/`body`, `coverImage`, `publishedAt` | `category` (single), `tags` (multiple) | add, get, gets, update, updateRelations, remove, count |
+| `user` | `email` (unique sparse, normalised), `displayName`, `passwordHash/Salt/Iterations`, `lastLoginAt`, `role` (`user`\|`author`\|`admin`), `status` | none (target) | register, login, getMe, createFirstAdmin |
+| `blogPost` | `slug` (unique), `selected_language`, `status`, localized `title`/`summary`/`body`, `coverImage`, `publishedAt` | `category` (single), `tags` (multiple) | add, get, getBySlug, gets, update, updateRelations, publish, unpublish, remove, count |
 | `category` | `slug` (unique), localized `name`/`description` | none (target) | add, get, gets, update, remove, count |
 | `tag` | `slug` (unique), `name`, `color`, `icon` | none (target) | add, get, gets, update, remove, count |
 | `donationLink` | `key` (unique), `provider`, `url`, `amountOptions[]`, localized `title`/**`description`**/`ctaLabel`, `visible`, `order`, `active` | none | add, get, gets, update, remove, count |
@@ -430,8 +450,10 @@ patterns — do not mix them up:
   `tag` / `donationLink` have no relations → no `updateRelations`.
 - `donationLink.gets` is **public** (the `/support` page reads it without auth, sorted by `order` asc,
   filtered by `visible`/`active`); the rest of its acts are admin-only.
-- Publish flow on `blogPost`: `status` draft→published + `publishedAt` (a dedicated act or a guarded
-  `update` — decide in Phase B).
+- `user.createFirstAdmin` is **public but self-closing**: it succeeds only while no admin exists, then
+  refuses ("an admin already exists"). It is the bootstrap the HTTP suites call first so they are
+  self-contained (no `deno task seed` required). Never expose it in a client.
+- Publish flow on `blogPost`: dedicated `publish`/`unpublish` acts (`status` + `publishedAt`).
 
 ---
 

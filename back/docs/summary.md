@@ -30,10 +30,14 @@ back/
 
 | Model         | Key pure fields                                   | Relations (owning side)  |
 |---------------|---------------------------------------------------|--------------------------|
+| `user`        | email (unique sparse), displayName, passwordHash/Salt/Iterations, role (user\|author\|admin), status | none |
 | `blogPost`    | slug (unique), selected_language, status, title/summary/body (per-locale) | category (single), tags (multiple) |
 | `category`    | slug (unique), name/description (per-locale)      | none                     |
 | `tag`         | slug (unique), name, color, icon                  | none                     |
 | `donationLink`| key (unique), provider, url, amountOptions, title/description/ctaLabel (per-locale), visible, order, active | none |
+
+Auth acts: `user.register`, `user.login`, `user.getMe`, and the self-closing `user.createFirstAdmin`
+(bootstrap — the HTTP suites call it first, so they are self-contained without `deno task seed`).
 
 ## Conventions
 
@@ -50,9 +54,16 @@ back/
 deno task check   # deno check mod.ts
 deno task lint
 deno task fmt:check
+deno task seed    # idempotent first-admin + sample donation links
+deno task test:http  # hurl smoke suite (http/e2e.hurl) — self-contained, fresh db
+deno task test:e2e   # playground collection (http/e2e.json) via ignore-scripts runner
 ```
 
 ## Status
 
-Scaffold. Models register and boot; act bodies are stubs (`{ stub: true }`).
-See `docs/plans/01-backend-scaffolding.md`.
+**Implemented and verified.** Models register and boot; auth (`register`/`login`/`getMe`),
+`grantAccess` role gate, full CRUD + `updateRelations` + `publish`/`unpublish`/`getBySlug` acts are
+wired with real ODM calls; `typeGeneration` emits `declarations/`. Boot-tested against a throwaway
+Mongo (all flows green). Remaining: hurl suite + unit tests, slug-conflict UX. See
+`docs/plans/01-backend-scaffolding.md`.
+
