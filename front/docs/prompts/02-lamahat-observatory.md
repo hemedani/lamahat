@@ -27,8 +27,12 @@ and every article has a **constellation sigil** deterministically generated from
 - **Palette:** midnight ink surfaces, parchment ink, saffron gold, Persian-tile turquoise,
   pomegranate rose, muted mist. Full color system, not one accent. Light theme = "Manuscript"
   (warm paper, dark ink); dark theme = "Observatory" (default).
-- **Type:** Latin display serif + clean UI sans + mono for code/math; Persian/Arabic display and text
-  faces. Loaded via `next/font`, mapped to CSS variables, used through Tailwind theme tokens.
+- **Type:** Estedad for every Persian glyph; Plus Jakarta Sans for English; IBM Plex Sans Arabic for
+  Arabic; Noto Naskh Arabic kept for Quranic verses; JetBrains Mono for code/math. Loaded via
+  `next/font`, mapped to CSS variables (`--font-script` switches per locale), used through Tailwind
+  theme tokens.
+- **Mark:** the Shamse — an original six-fold Iranian-Islamic rosette drawn with VectorCraft
+  (`design/brand/`), used as `BrandMark`, favicon and the `shamse` orbit glyph.
 - **Signature moments:** Glimpse Field canvas hero; deterministic constellation sigils; interactive
   Atlas node map with resonance lines and orbit filters; Commonplace Deck (Ayah / Verse / Proof /
   Code); guided reading rail with luminous progress thread; dual theme with no flash.

@@ -50,10 +50,10 @@ progress log at the bottom records how each was verified.
 
 ## Phase 2 — Design system
 
-- [x] Fonts via `next/font`: Fraunces (Latin display), Vazirmatn (Persian UI/body), Noto Naskh Arabic (Arabic/Persian classical serif), JetBrains Mono; CSS variables wired to Tailwind theme
+- [x] Fonts via `next/font`: Estedad (Persian, local variable Farsi-digit WOFF2), Plus Jakarta Sans (Latin display/body), IBM Plex Sans Arabic (Arabic locale/UI), Noto Naskh Arabic (Quranic verses), JetBrains Mono; `--font-script` locale switch wired to Tailwind theme
 - [x] Token system in `globals.css`: surfaces, ink, muted, line, saffron/turquoise/rose accents, orbit colors, radii, shadows, motion durations; `[data-theme="light"]` overrides
 - [x] Base styles: selection, focus-visible ring, scrollbar, skip-link, reduced-motion fallbacks, balanced headings
-- [x] Reusable primitives: `OrbitBadge`, `OrbitGlyph`/`BrandMark`, `Sigil`, `GlimpseCard`, `Reveal` (IntersectionObserver, no-JS visible), `ThemeToggle`, `LocaleSwitcher`
+- [x] Reusable primitives: `OrbitBadge`, `OrbitGlyph`/`BrandMark` (Shamse rosette, drawn in VectorCraft — `design/brand/`), `Sigil`, `GlimpseCard`, `Reveal` (IntersectionObserver, no-JS visible), `ThemeToggle`, `LocaleSwitcher`
 - [x] Extend custom icon set (24×24, stroke 1.5, `currentColor`): `SearchIcon`, `ArrowIcon`, `ArrowUpRightIcon`, `MoonIcon`, `SunIcon`, `MenuIcon`, `CloseIcon`, `CopyIcon`, `CheckIcon`, `SparkIcon`, `ClockIcon`, `GlobeIcon`, `FeatherIcon`
 - [x] No hardcoded palette colors in components — CSS variables / semantic classes only
 
@@ -135,11 +135,12 @@ front/src/
 │       ├── blog/page.tsx             # Atlas
 │       ├── blog/[slug]/page.tsx      # Glimpse reading view
 │       └── support/page.tsx
+├── app/fonts/                        # Estedad variable WOFF2 (Farsi digits)
 ├── components/
 │   ├── chrome/                       # Header, Footer, ThemeToggle, LocaleSwitcher
-│   ├── home/                         # Hero, GlimpseField, LatestGlimpses, CommonplaceDeck, SupportBand
+│   ├── home/                         # Hero, GlimpseField, ObserverIntro, LatestGlimpses, CommonplaceDeck, SupportBand
 │   ├── atlas/                        # AtlasExplorer
-│   ├── blog/                         # Sigil, OrbitGlyph, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
+│   ├── blog/                         # Sigil, OrbitGlyph, BrandMark, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
 │   └── ui/                           # Reveal, icons
 ├── content/                          # orbits.ts, glimpses.ts, commonplaces.ts
 ├── lib/                              # api.ts, actions.ts, content.ts, sigil.ts, markdown.ts, atlas.ts, format.ts, site.ts
@@ -153,3 +154,5 @@ front/src/
 - 2026-12-14 — Foundation complete: Next 16 `proxy.ts`, Tailwind 4, verified Lesan `/lesan` transport, `getBySlug` draft filter in `back/`, typed content repository with trilingual curated fallback, pure parsers/layout modules, and Vitest suite (19 tests).
 - 2026-12-14 — Design system, chrome, home, Atlas, article, support, sitemap/robots, favicon, and three-locale messages implemented.
 - 2026-12-14 — Verified against a throwaway MongoDB + Lesan backend: seeded published + draft posts and donation links; confirmed published post wins in `/en/blog` and renders localized at `/fa`, `/en`, `/ar`; draft returns 404 and is absent from lists; `/en/support` renders backend donation links. Visual QA at 1440px and 390px in dark, light, and Persian RTL; zero horizontal overflow and zero console errors. Fixed bidi ordering of `#tag` chips in RTL (`dir="ltr"`).
+- 2026-12-14 — Added **"The Observer"** intro section after the hero (`ObserverIntro.tsx`, `about` namespace in all three locales). Portrait `khodam.jpg` was cropped and graded with PhotoCraft (via its MCP server) into two theme-matched assets: `khodam-observatory.webp` (dark) and `khodam-manuscript.webp` (warm print for light), swapped by CSS per theme; light theme renders it as a mounted paper print. Verified in en/fa/ar, dark/light, desktop and mobile.
+- 2026-12-15 — Typography & identity pass. All Persian text now uses **Estedad** (variable, Farsi digits, local WOFF2); English uses **Plus Jakarta Sans** and Arabic uses **IBM Plex Sans Arabic** to match Estedad's compact low-contrast sans voice; **Noto Naskh Arabic** is reserved for Quranic verse cards. A single `--font-script` locale switch drives body, display and Arabic-script utilities. The Star-of-David-looking symbol was replaced with an original six-fold Iranian-Islamic **Shamse** rosette generated in `design/brand/generate-mark.py`, drawn with VectorCraft (`vectorcraft-cli run --commands design/brand/commands.json`), exported to `public/brand-mark.svg` and `public/favicon.svg`, mirrored as `BrandMark.tsx` (`currentColor`), and reduced to the `shamse` orbit glyph. Verified in fa/en/ar, dark/light, desktop/mobile.

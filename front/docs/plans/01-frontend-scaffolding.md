@@ -34,8 +34,11 @@ Checkable roadmap for the Lamahat Next.js frontend. Tick `[ ]` → `[x]` per ste
 
 ## Phase C — Design system & polish
 
-- [x] Font loading: Fraunces (Latin display), Vazirmatn (Persian UI/body), Noto Naskh Arabic
-  (Arabic/Persian classical serif), JetBrains Mono — via `next/font` CSS variables
+- [x] Font loading: Estedad (all Persian text, local variable Farsi-digit WOFF2), Plus Jakarta Sans
+  (English display/body), IBM Plex Sans Arabic (Arabic locale + Arabic-script UI), Noto Naskh Arabic
+  (Quranic verses only), JetBrains Mono — via `next/font` CSS variables
+- [x] Brand identity: original six-fold Iranian-Islamic Shamse rosette drawn with VectorCraft
+  (`design/brand/` → `public/brand-mark.svg`, `public/favicon.svg`, `BrandMark`, `shamse` glyph)
 - [x] No Radix dependency; custom accessible primitives with explicit RTL handling
 - [x] Header / footer / locale switcher (typed navigation) + mobile sheet + theme toggle
 - [x] Night (Observatory) / light (Manuscript) theme tokens, persisted before paint
