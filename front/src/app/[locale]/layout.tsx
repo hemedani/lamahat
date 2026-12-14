@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
-import { Fraunces, JetBrains_Mono, Noto_Naskh_Arabic, Vazirmatn } from "next/font/google";
+import localFont from "next/font/local";
+import { IBM_Plex_Sans_Arabic, JetBrains_Mono, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, dirFor, type Locale } from "@/i18n/routing";
@@ -10,19 +11,33 @@ import { Footer } from "@/components/chrome/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
-const fraunces = Fraunces({
+/**
+ * Estedad (variable, Farsi digits) — every Persian glyph on the site.
+ * Latin companion for display and body text: Plus Jakarta Sans, a compact
+ * low-contrast geometric sans that shares Estedad's screen-first proportions.
+ */
+const estedad = localFont({
+  src: "../fonts/Estedad-FD-Variable.woff2",
+  variable: "--font-estedad",
+  weight: "100 900",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
-});
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  variable: "--font-vazirmatn",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
+/** Arabic companion with the same calm, low-contrast sans voice. */
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-arabic",
+  display: "swap",
+});
+
+/** Reserved for Quranic verses, which keep their traditional Naskh voice. */
 const naskh = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   variable: "--font-naskh",
@@ -128,7 +143,7 @@ export default async function LocaleLayout({
       dir={dir}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${vazirmatn.variable} ${naskh.variable} ${jetbrains.variable}`}
+      className={`${estedad.variable} ${jakarta.variable} ${plexArabic.variable} ${naskh.variable} ${jetbrains.variable}`}
     >
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
           attributes onto <body> before React hydrates. */}

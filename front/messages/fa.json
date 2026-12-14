@@ -126,7 +126,7 @@
     "exploreHeading": "گشتن",
     "elsewhereHeading": "جای‌های دیگر",
     "colophonHeading": "نشان",
-    "colophon": "با قلم‌های Fraunces، وزیرمتن، Noto Naskh Arabic و JetBrains Mono. ساخته‌شده با Next.js، next-intl، Tailwind CSS و لسان.",
+    "colophon": "با قلم‌های استعداد، Plus Jakarta Sans، IBM Plex Sans Arabic و JetBrains Mono — و Noto Naskh Arabic برای آیات قرآن. ساخته‌شده با Next.js، next-intl، Tailwind CSS و لسان.",
     "rights": "© {year} سید امیرمسعود حسینی. مقاله‌ها با CC BY-NC 4.0؛ کد با MIT.",
     "localeNote": "خواندن به",
     "github": "GitHub",

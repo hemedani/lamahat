@@ -126,7 +126,7 @@
     "exploreHeading": "استكشف",
     "elsewhereHeading": "في أماكن أخرى",
     "colophonHeading": "الكولوفون",
-    "colophon": "بخطوط Fraunces وVazirmatn وNoto Naskh Arabic وJetBrains Mono. مبنيّ بـNext.js وnext-intl وTailwind CSS ولسان.",
+    "colophon": "بخطوط Estedad وPlus Jakarta Sans وIBM Plex Sans Arabic وJetBrains Mono — مع Noto Naskh Arabic لآيات القرآن. مبنيّ بـNext.js وnext-intl وTailwind CSS ولسان.",
     "rights": "© {year} سيّد أمير مسعود حسيني. المقالات برخصة CC BY-NC 4.0 والكود برخصة MIT.",
     "localeNote": "اقرأ بـ",
     "github": "GitHub",

@@ -112,7 +112,9 @@ export function CommonplaceDeck({ items, locale }: CommonplaceDeckProps) {
                 className={
                   active.id === "proof" || active.id === "code"
                     ? "overflow-x-auto font-mono text-[clamp(1.35rem,3vw,2.1rem)] leading-[1.7] text-ink"
-                    : "font-arabic text-[clamp(1.5rem,3.2vw,2.35rem)] font-medium leading-[2.1] text-ink"
+                    : active.id === "ayah"
+                      ? "font-quran text-[clamp(1.5rem,3.2vw,2.35rem)] font-medium leading-[2.1] text-ink"
+                      : "font-persian text-[clamp(1.5rem,3.2vw,2.35rem)] font-medium leading-[2.1] text-ink"
                 }
               >
                 {active.id === "code" ? (

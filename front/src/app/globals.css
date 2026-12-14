@@ -78,9 +78,11 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), var(--font-naskh), Georgia, "Times New Roman", serif;
-  --font-arabic: var(--font-naskh), var(--font-vazirmatn), "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), "Segoe UI", Tahoma, sans-serif;
+  --font-persian: var(--font-estedad), Tahoma, sans-serif;
+  --font-quran: var(--font-naskh), "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-bg: var(--bg);
@@ -127,7 +129,6 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -168,16 +169,35 @@ button {
   border: 3px solid var(--bg);
 }
 
-/* Persian/Arabic display switches to Naskh automatically */
+/* Locale script stack: Estedad for Persian, IBM Plex Sans Arabic for Arabic,
+   Plus Jakarta Sans for English. `--font-script` is the single switch every
+   script-aware rule reads. */
+html[lang="en"] {
+  --font-script: var(--font-display);
+}
+html[lang="fa"] {
+  --font-script: var(--font-persian);
+}
+html[lang="ar"] {
+  --font-script: var(--font-arabic);
+}
+
+html[lang="fa"] body,
+html[lang="ar"] body {
+  font-family: var(--font-script);
+}
+
 html[lang="fa"] .font-display,
-html[lang="ar"] .font-display {
-  font-family: var(--font-arabic);
+html[lang="ar"] .font-display,
+html[lang="fa"] .font-arabic,
+html[lang="ar"] .font-arabic {
+  font-family: var(--font-script);
   letter-spacing: 0;
 }
 
 html[lang="fa"] .eyebrow,
 html[lang="ar"] .eyebrow {
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-transform: none;
   font-size: 0.78rem;
 }
@@ -644,7 +664,7 @@ html[lang="en"] .prose-lamahat > p:first-of-type::first-letter {
 
 html[lang="fa"] .prose-lamahat h2,
 html[lang="ar"] .prose-lamahat h2 {
-  font-family: var(--font-arabic);
+  font-family: var(--font-script);
   font-weight: 700;
   line-height: 1.55;
 }
@@ -662,9 +682,9 @@ html[lang="ar"] .prose-lamahat h2 {
 .prose-lamahat h3 {
   margin-block-start: 2em;
   margin-block-end: 0.2em;
-  font-family: var(--font-display);
+  font-family: var(--font-script);
   font-size: clamp(1.25rem, 1.8vw, 1.45rem);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
   scroll-margin-top: 7rem;
 }
@@ -724,7 +744,7 @@ html[lang="ar"] .prose-lamahat em {
 
 html[lang="fa"] .prose-lamahat blockquote,
 html[lang="ar"] .prose-lamahat blockquote {
-  font-family: var(--font-arabic);
+  font-family: var(--font-script);
   font-style: normal;
   font-weight: 500;
   line-height: 1.95;
@@ -737,7 +757,7 @@ html[lang="ar"] .prose-lamahat blockquote {
 .prose-lamahat blockquote cite {
   display: block;
   margin-block-start: 0.9rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-script);
   font-style: normal;
   font-size: 0.72rem;
   font-weight: 600;
@@ -806,7 +826,7 @@ html[lang="ar"] .prose-lamahat blockquote {
   content: "۞";
   display: block;
   margin-block-end: 0.7rem;
-  font-family: var(--font-arabic);
+  font-family: var(--font-quran);
   font-size: 1.4rem;
   line-height: 1;
   color: var(--saffron);
@@ -823,7 +843,7 @@ html[lang="ar"] .prose-lamahat blockquote {
 }
 
 .article-verse-lines {
-  font-family: var(--font-arabic);
+  font-family: var(--font-quran);
   font-size: clamp(1.35rem, 2.9vw, 1.85rem);
   line-height: 2.15;
   color: var(--ink);
@@ -859,7 +879,7 @@ html[lang="ar"] .prose-lamahat blockquote {
 
 html[lang="fa"] .article-insight-title,
 html[lang="ar"] .article-insight-title {
-  font-family: var(--font-arabic);
+  font-family: var(--font-script);
 }
 
 .article-insight-title::before {

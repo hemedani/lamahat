@@ -126,7 +126,7 @@
     "exploreHeading": "Explore",
     "elsewhereHeading": "Elsewhere",
     "colophonHeading": "Colophon",
-    "colophon": "Set in Fraunces, Vazirmatn, Noto Naskh Arabic, and JetBrains Mono. Built with Next.js, next-intl, Tailwind CSS, and Lesan.",
+    "colophon": "Set in Estedad, Plus Jakarta Sans, IBM Plex Sans Arabic, and JetBrains Mono — with Noto Naskh Arabic reserved for Quranic verses. Built with Next.js, next-intl, Tailwind CSS, and Lesan.",
     "rights": "© {year} Seyyed Amir Masoud Hosseini. Essays under CC BY-NC 4.0; code under MIT.",
     "localeNote": "Read in",
     "github": "GitHub",
