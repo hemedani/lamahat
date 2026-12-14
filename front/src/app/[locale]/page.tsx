@@ -10,6 +10,7 @@ import { OrbitGlyph } from "@/components/blog/OrbitGlyph";
 import { CommonplaceDeck } from "@/components/home/CommonplaceDeck";
 import { Hero } from "@/components/home/Hero";
 import { LatestGlimpses } from "@/components/home/LatestGlimpses";
+import { ObserverIntro } from "@/components/home/ObserverIntro";
 import { SupportBand } from "@/components/home/SupportBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon } from "@/components/ui/icons";
@@ -31,6 +32,8 @@ export default async function HomePage({
   return (
     <main id="main-content">
       <Hero locale={typedLocale} latest={latest} total={glimpses.length} />
+
+      <ObserverIntro locale={typedLocale} />
 
       {/* Five orbits */}
       <section className="container-page py-16 md:py-24" aria-labelledby="orbits-heading">

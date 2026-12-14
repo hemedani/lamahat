@@ -58,6 +58,23 @@
     "issueLabel": "Issue 01 · 2026",
     "orbitCta": "Follow this orbit"
   },
+  "about": {
+    "eyebrow": "The Observer",
+    "heading": "A small observatory, kept for the glimpses.",
+    "p1": "I am Seyyed Amir Masoud Hosseini — a programmer, and a perpetual student of the questions that live between disciplines. By day I build software; by night I read: the Quran, Persian poetry, mathematics, and the young philosophy being written around artificial intelligence.",
+    "p2": "Lamahat — لمحات, “glimpses” — is where I set down what I manage to see. Not finished systems, but the moments before an idea hardens: a verse that reopens a question, a proof that feels like a window, a line of code that quietly reveals a way of thinking.",
+    "quote": "A glimpse is not a certainty. It is only seeing — for as long as a blink, and honestly.",
+    "p3": "I write my software in the open too — Lesan, Pejvak, Hawra, and the rest — because I believe knowledge, like light, is meant to pass through. If something here wakes a glimpse of your own, stay a while.",
+    "signatureName": "Seyyed Amir Masoud Hosseini",
+    "signatureRole": "Builder of Lesan · Programmer · Student of the question",
+    "nameLatin": "Seyyed Amir Masoud Hosseini",
+    "nameNative": "سید امیرمسعود حسینی",
+    "portraitAlt": "Portrait of Seyyed Amir Masoud Hosseini",
+    "badge": "The Observer",
+    "captionRole": "Creator of Lesan",
+    "github": "GitHub",
+    "lesan": "Lesan"
+  },
   "atlas": {
     "eyebrow": "The Atlas",
     "title": "A map of recurring light",
