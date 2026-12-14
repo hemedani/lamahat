@@ -3,5 +3,9 @@ import { blogPost } from "../../../mod.ts";
 
 export const getBySlugFn: ActFn = async (body) => {
   const { set: { slug }, get } = body.details;
-  return await blogPost.findOne({ filters: { slug }, projection: get });
+  // Public read: never expose drafts through the by-slug endpoint.
+  return await blogPost.findOne({
+    filters: { slug, status: "published" },
+    projection: get,
+  });
 };
