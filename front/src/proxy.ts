@@ -2,7 +2,8 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
 /**
- * Locale negotiation middleware. Runs before rendering under `src/middleware.ts`.
+ * Locale negotiation proxy (Next.js 16 renamed `middleware` → `proxy`).
+ * Runs before rendering under `src/proxy.ts`.
  */
 export default createMiddleware(routing);
 
