@@ -120,7 +120,7 @@ export default async function SupportPage({
                   />
                   <div className="relative flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[color:var(--orbit)]">
-                      <OrbitGlyph glyph="star8" size={12} />
+                      <OrbitGlyph glyph="shamse" size={12} />
                       {link.provider ?? "support"}
                     </span>
                     <span className="font-mono text-[0.64rem] tracking-[0.2em] text-faint">

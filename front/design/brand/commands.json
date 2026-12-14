@@ -1,0 +1,1051 @@
+[
+ {
+  "command": "file.new",
+  "params": {
+   "width": 512.0,
+   "height": 512.0,
+   "units": "Pixels",
+   "backgroundContents": "transparent",
+   "name": "lamahat-shamse"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 202.39 153.50 L 256.00 215.82 L 309.61 153.50",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 311.36 117.89 L 256.00 60.00 L 185.44 133.79",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 317.97 158.33 L 290.80 235.91 L 371.57 251.17",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 403.29 234.88 L 425.74 158.00 L 326.56 133.79",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 371.57 260.83 L 290.80 276.09 L 317.97 353.67",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 347.93 373.00 L 425.74 354.00 L 397.12 256.00",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 309.61 358.50 L 256.00 296.18 L 202.39 358.50",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 200.64 394.11 L 256.00 452.00 L 326.56 378.21",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 194.03 353.67 L 221.20 276.09 L 140.43 260.83",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 108.71 277.12 L 86.26 354.00 L 185.44 378.21",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 140.43 251.17 L 221.20 235.91 L 194.03 158.33",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 164.07 139.00 L 86.26 158.00 L 114.88 256.00",
+   "closed": false
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "stroke.set",
+  "params": {
+   "weight": 14.5,
+   "cap": "butt",
+   "join": "miter",
+   "miterLimit": 12
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 184.35 124.44 L 176.94 132.63 L 174.05 136.81 L 171.56 141.25 L 169.57 145.92 L 168.14 150.76 L 167.37 155.73 L 167.34 160.76 L 168.13 165.73 L 169.80 170.55 L 172.36 175.10 L 175.80 179.32 L 180.11 183.18 L 185.32 186.68 L 191.47 189.83 L 198.64 192.64 L 206.90 195.06 L 206.90 195.06 L 199.22 191.30 L 192.83 187.40 L 187.67 183.40 L 183.69 179.38 L 180.79 175.40 L 178.87 171.54 L 177.80 167.85 L 177.43 164.31 L 177.65 160.89 L 178.37 157.55 L 179.55 154.26 L 181.15 151.01 L 183.11 147.81 L 185.40 144.70 L 187.95 141.69 L 194.83 134.46 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 334.11 128.17 L 323.31 125.85 L 318.24 125.43 L 313.16 125.50 L 308.12 126.11 L 303.21 127.29 L 298.52 129.11 L 294.15 131.59 L 290.24 134.77 L 286.90 138.63 L 284.24 143.12 L 282.30 148.20 L 281.12 153.87 L 280.69 160.13 L 281.04 167.03 L 282.19 174.64 L 284.22 183.01 L 284.22 183.01 L 283.65 174.48 L 283.82 166.99 L 284.71 160.53 L 286.20 155.06 L 288.20 150.57 L 290.58 146.98 L 293.24 144.20 L 296.12 142.11 L 299.19 140.59 L 302.44 139.55 L 305.89 138.92 L 309.50 138.68 L 313.25 138.78 L 317.09 139.21 L 320.97 139.91 L 330.67 142.25 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 405.76 259.73 L 402.37 249.22 L 400.20 244.62 L 397.59 240.25 L 394.55 236.19 L 391.07 232.53 L 387.15 229.37 L 382.81 226.84 L 378.11 225.04 L 373.10 224.08 L 367.88 224.01 L 362.51 224.88 L 357.01 226.69 L 351.37 229.45 L 345.57 233.20 L 339.56 238.00 L 333.33 243.95 L 333.33 243.95 L 340.42 239.18 L 346.99 235.59 L 353.03 233.12 L 358.51 231.69 L 363.41 231.17 L 367.71 231.43 L 371.44 232.35 L 374.69 233.80 L 377.54 235.70 L 380.07 238.00 L 382.33 240.66 L 384.35 243.67 L 386.14 246.97 L 387.69 250.51 L 389.02 254.22 L 391.84 263.79 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 327.65 387.56 L 335.06 379.37 L 337.95 375.19 L 340.44 370.75 L 342.43 366.08 L 343.86 361.24 L 344.63 356.27 L 344.66 351.24 L 343.87 346.27 L 342.20 341.45 L 339.64 336.90 L 336.20 332.68 L 331.89 328.82 L 326.68 325.32 L 320.53 322.17 L 313.36 319.36 L 305.10 316.94 L 305.10 316.94 L 312.78 320.70 L 319.17 324.60 L 324.33 328.60 L 328.31 332.62 L 331.21 336.60 L 333.13 340.46 L 334.20 344.15 L 334.57 347.69 L 334.35 351.11 L 333.63 354.45 L 332.45 357.74 L 330.85 360.99 L 328.89 364.19 L 326.60 367.30 L 324.05 370.31 L 317.17 377.54 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 177.89 383.83 L 188.69 386.15 L 193.76 386.57 L 198.84 386.50 L 203.88 385.89 L 208.79 384.71 L 213.48 382.89 L 217.85 380.41 L 221.76 377.23 L 225.10 373.37 L 227.76 368.88 L 229.70 363.80 L 230.88 358.13 L 231.31 351.87 L 230.96 344.97 L 229.81 337.36 L 227.78 328.99 L 227.78 328.99 L 228.35 337.52 L 228.18 345.01 L 227.29 351.47 L 225.80 356.94 L 223.80 361.43 L 221.42 365.02 L 218.76 367.80 L 215.88 369.89 L 212.81 371.41 L 209.56 372.45 L 206.11 373.08 L 202.50 373.32 L 198.75 373.22 L 194.91 372.79 L 191.03 372.09 L 181.33 369.75 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 106.24 252.27 L 109.63 262.78 L 111.80 267.38 L 114.41 271.75 L 117.45 275.81 L 120.93 279.47 L 124.85 282.63 L 129.19 285.16 L 133.89 286.96 L 138.90 287.92 L 144.12 287.99 L 149.49 287.12 L 154.99 285.31 L 160.63 282.55 L 166.43 278.80 L 172.44 274.00 L 178.67 268.05 L 178.67 268.05 L 171.58 272.82 L 165.01 276.41 L 158.97 278.88 L 153.49 280.31 L 148.59 280.83 L 144.29 280.57 L 140.56 279.65 L 137.31 278.20 L 134.46 276.30 L 131.93 274.00 L 129.67 271.34 L 127.65 268.33 L 125.86 265.03 L 124.31 261.49 L 122.98 257.78 L 120.16 248.21 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 256.00 241.50 L 258.70 251.32 L 268.56 248.75 L 261.40 256.00 L 268.56 263.25 L 258.70 260.68 L 256.00 270.50 L 253.30 260.68 L 243.44 263.25 L 250.60 256.00 L 243.44 248.75 L 253.30 251.32 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 251.80 104.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 248.50 129.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 244.00 156.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 248.50 182.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 251.80 199.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 383.44 180.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 358.49 192.50 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 330.60 206.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 312.59 219.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 301.16 227.50 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 383.44 332.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 358.49 319.50 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 330.60 306.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 312.59 293.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 301.16 284.50 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 251.80 408.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 248.50 383.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 244.00 356.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 248.50 330.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 251.80 313.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 120.16 332.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 138.51 319.50 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 157.40 306.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 184.41 293.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 202.44 284.50 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 120.16 180.00 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 138.51 192.50 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 157.40 206.00 a 12.0 12.0 0 1 0 24.0 0 a 12.0 12.0 0 1 0 -24.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 184.41 219.00 a 7.5 7.5 0 1 0 15.0 0 a 7.5 7.5 0 1 0 -15.0 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ },
+ {
+  "command": "path.create",
+  "params": {
+   "d": "M 202.44 227.50 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z",
+   "closed": true
+  }
+ },
+ {
+  "command": "paint.setStroke",
+  "params": {
+   "none": true
+  }
+ },
+ {
+  "command": "paint.setFill",
+  "params": {
+   "color": "#e8b665"
+  }
+ }
+]

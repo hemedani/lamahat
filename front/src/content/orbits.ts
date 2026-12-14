@@ -10,7 +10,7 @@ export const ORBITS: readonly Orbit[] = [
     slug: "quran",
     numeral: "I",
     accentVar: "--orbit-quran",
-    glyph: "star8",
+    glyph: "shamse",
     name: { fa: "وحی", en: "Revelation", ar: "الوحي" },
     short: {
       fa: "خواندنِ متن، فروتنیِ فهم",

@@ -1,12 +1,17 @@
 import type { OrbitGlyph as OrbitGlyphName } from "@/types/content";
 
+/**
+ * Orbit glyphs — 24×24, stroke 1.5, currentColor (project icon contract).
+ *
+ * `shamse` is a six-petal rosette — the same Iranian-Islamic motif as
+ * `BrandMark`, reduced to its silhouette so it stays legible at 13–20 px.
+ */
 interface OrbitGlyphProps {
   glyph: OrbitGlyphName;
   size?: number;
   className?: string;
 }
 
-/** Orbit glyphs — 24×24, stroke 1.5, currentColor (project icon contract). */
 export function OrbitGlyph({ glyph, size = 20, className = "" }: OrbitGlyphProps) {
   const common = {
     xmlns: "http://www.w3.org/2000/svg",
@@ -23,11 +28,17 @@ export function OrbitGlyph({ glyph, size = 20, className = "" }: OrbitGlyphProps
   };
 
   switch (glyph) {
-    case "star8":
+    case "shamse":
       return (
         <svg {...common}>
-          <path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4L12 21.2l-2.4-6.8L2.8 12l6.8-2.4Z" />
-          <path d="M5.6 5.6 9.6 9.6M18.4 5.6l-4 4M18.4 18.4l-4-4M5.6 18.4l4-4" />
+          {SHAMSE_PETAL_ANGLES.map((angle) => (
+            <path
+              key={angle}
+              transform={`rotate(${angle} 12 12)`}
+              d="M12 9.2 8.55 6.02 12 1.9l3.45 4.12Z"
+            />
+          ))}
+          <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none" />
         </svg>
       );
     case "reed":
@@ -67,30 +78,6 @@ export function OrbitGlyph({ glyph, size = 20, className = "" }: OrbitGlyphProps
   }
 }
 
-/** Brand mark — an eight-point star with a central glimpse. */
-export function BrandMark({ size = 34, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="20" cy="20" r="18.2" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1" />
-      <path
-        d="M20 4.5 23.6 14.2 33.5 16.4 25.8 23.3 28.2 33.2 20 27.6 11.8 33.2 14.2 23.3 6.5 16.4 16.4 14.2Z"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 11.5 22 18 28.5 20 22 22 20 28.5 18 22 11.5 20 18 18Z"
-        fill="currentColor"
-        fillOpacity="0.9"
-      />
-    </svg>
-  );
-}
+const SHAMSE_PETAL_ANGLES = [0, 60, 120, 180, 240, 300];
+
+export { BrandMark } from "./BrandMark";

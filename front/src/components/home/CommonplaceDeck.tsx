@@ -14,7 +14,7 @@ interface CommonplaceDeckProps {
 }
 
 const TAB_META: Record<CommonplaceKind, { glyph: OrbitGlyphName; accent: string; index: string }> = {
-  ayah: { glyph: "star8", accent: "--orbit-quran", index: "01" },
+  ayah: { glyph: "shamse", accent: "--orbit-quran", index: "01" },
   verse: { glyph: "reed", accent: "--orbit-poetry", index: "02" },
   proof: { glyph: "compass", accent: "--orbit-mathematics", index: "03" },
   code: { glyph: "braces", accent: "--orbit-code", index: "04" },

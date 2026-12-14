@@ -66,7 +66,7 @@ export default async function AtlasPage({ params, searchParams }: AtlasPageProps
           aria-hidden="true"
         />
         <OrbitGlyph
-          glyph="star8"
+          glyph="shamse"
           size={460}
           className="animate-spin-slow pointer-events-none absolute -end-32 top-16 -z-10 text-saffron opacity-[0.05]"
         />

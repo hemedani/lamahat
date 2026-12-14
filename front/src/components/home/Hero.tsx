@@ -168,7 +168,7 @@ export async function Hero({ locale, latest, total }: HeroProps) {
 
             {/* floating tag */}
             <div className="glass absolute -top-3 end-5 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.64rem] text-ink-soft sm:inline-flex">
-              <OrbitGlyph glyph="star8" size={13} className="text-saffron" />
+              <OrbitGlyph glyph="shamse" size={13} className="text-saffron" />
               {t("issueLabel")}
             </div>
           </div>

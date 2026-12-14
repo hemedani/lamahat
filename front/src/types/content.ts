@@ -19,7 +19,7 @@ export type OrbitSlug =
 
 /** A small glyph identifier rendered by `OrbitGlyph`. */
 export type OrbitGlyph =
-  | "star8"
+  | "shamse"
   | "reed"
   | "compass"
   | "lamp"
