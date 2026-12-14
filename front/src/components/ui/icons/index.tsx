@@ -55,3 +55,21 @@ export function ExternalLinkIcon({ size, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function ArrowUpRightIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+export function SparkIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M12 2.75 14.1 9.9 21.25 12l-7.15 2.1L12 21.25l-2.1-7.15L2.75 12 9.9 9.9 12 2.75Z" />
+      <path d="m19 2 .55 1.85L21.4 4.4l-1.85.55L19 6.8l-.55-1.85L16.6 4.4l1.85-.55L19 2Z" />
+    </svg>
+  );
+}
