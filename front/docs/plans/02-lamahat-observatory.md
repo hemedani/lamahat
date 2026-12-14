@@ -1,0 +1,155 @@
+# 02 · Lamahat Observatory — Creative Personal Blog Roadmap
+
+> **Concept:** *Lamahat (لمحات) means glimpses.* The blog is reimagined as an **Observatory of Glimpses** — a living atlas where essays are stars, disciplines are orbits, and every article carries a constellation sigil generated from its own slug. Persian manuscript warmth meets an observatory instrument: midnight ink, parchment, saffron, turquoise, pomegranate; editorial typography; restrained motion; and a reading experience that feels like navigating a sky rather than scrolling a feed.
+
+**Status: implemented and verified (2026-12-14).** All phases below are complete; the
+progress log at the bottom records how each was verified.
+
+## Research basis (2026-12-14)
+
+- **Webflow — 8 web design trends for 2026:** proprietary visual systems over template sameness; art + advanced UI; minimal copy; structured TL;DR overviews; full color systems (not one accent); dynamic text treatments; guided scrolling with wayfinding; the "infinite canvas" (nodes, grids, lines, open space).
+- **Digital gardens** (ElasticDog, Maggie Appleton, Mike Caulfield): associative, non-linear knowledge; graph views; backlinks; ideas that evolve. We adapt this into an **Atlas** with constellation links between posts.
+- **Owner context:** Lesan (Deno ODM/ORM), Pejvak (offline-first audio), Hawra, ziwound, lesanSatek, nejat-lesan; interests in the Quran, Persian poetry, mathematics & algorithms, programming, and the theoretical philosophy of AI. Default locale `fa`; trilingual `fa` / `en` / `ar`.
+
+## Signature ideas (the non-generic parts)
+
+1. **Glimpse Field (hero):** a custom canvas constellation of drifting points that connect by proximity and lean toward the pointer. Seeded, theme-aware, reduced-motion-safe, paused when off-screen.
+2. **Constellation Sigils:** every post's visual identity is a deterministic SVG constellation derived from its slug (same post → same sky, forever). No stock cover images required.
+3. **The Atlas (`/blog`):** an interactive node map grouped into five orbits — Quran, Poetry, Mathematics, AI Philosophy, Programming. Posts sharing tags are linked by faint "resonance" lines. Hover/focus previews; click opens; search + orbit filters work in all locales and RTL.
+4. **Commonplace Deck:** a four-card "commonplace book" on the home page — an ayah, a Persian verse, a proof/equation, a line of code — each with source and a short reflection. Reflects the owner's actual reading life.
+5. **Guided reading:** sticky reading rail with section wayfinding, a luminous progress thread, generated table of contents, copy-link action, related glimpses, prev/next navigation, and structured `BlogPosting` JSON-LD.
+6. **Night / Manuscript themes:** dark "Observatory" (default) and light "Manuscript" theme, driven entirely by CSS custom properties, persisted in `localStorage`, applied before paint.
+7. **Editorial block renderer:** a safe, dependency-free content parser supporting headings, paragraphs, blockquotes, verse blocks, insight callouts, equations, fenced code, lists, and inline emphasis/code/links. No `dangerouslySetInnerHTML`.
+8. **Bilingual art direction:** Latin display serif + Persian/Arabic display and text faces loaded through `next/font`, with RTL-first logical layout everywhere.
+
+---
+
+## Phase 0 — Documentation & foundation
+
+- [x] Read root, `back/`, and `front/` `AGENTS.md`
+- [x] Research creative blog references (Webflow 2026 trends, digital gardens, editorial/generative patterns)
+- [x] Create this plan (`docs/plans/02-lamahat-observatory.md`)
+- [x] Create continuation meta-prompt (`docs/prompts/02-lamahat-observatory.md`)
+- [x] Update `docs/summary.md` to reflect the implemented architecture
+- [x] Tick Phase B/C boxes in `01-frontend-scaffolding.md` that this pass completes
+
+## Phase 1 — Structural repairs (foundation for any model)
+
+- [x] **Next.js 16 file convention:** migrate `src/middleware.ts` → `src/proxy.ts` (deprecated middleware warning)
+- [x] **Tailwind CSS 4 setup:** replace Tailwind 3 PostCSS/config assumptions with Tailwind 4 (`@import "tailwindcss"`, `@theme inline`, `@tailwindcss/postcss`); verify build
+- [x] **Lesan transport fix in `AppApi`:** POST `/lesan` with `{ service, model, act, details: { set, get } }`; parse `{ success, body }`; send `token` header without `Bearer`; typed errors; never throw raw HTML into UI
+- [x] **Backend safety:** `blogPost.getBySlug` must only return `published` posts (no draft leakage)
+- [x] **Content domain layer:**
+  - [x] `src/types/content.ts` — `LocalizedText`, `Orbit`, `Glimpse`, `GlimpseSource`, `GlimpseTag`, `AtlasGlimpse`, `SupportLink`
+  - [x] `src/content/orbits.ts` — five orbit definitions (slug, accent token, glyph, names, descriptions, alias resolution)
+  - [x] `src/content/glimpses.ts` — six curated trilingual fallback essays (single source of truth when backend is unavailable/empty)
+  - [x] `src/lib/content.ts` — server-only repository: localized resolution with `selected_language` fallback, reading time, backend mapping, adjacent/related posts
+  - [x] `src/lib/actions.ts` — server actions: `getPublishedGlimpses`, `getGlimpseBySlug`, `getDonationLinks`, each catching transport errors
+  - [x] `src/lib/api.ts` — real Lesan `AppApi` with DTO types (zero `any`)
+- [x] **Testability:** pure functions (sigil, atlas layout, markdown blocks, reading time, localized text) isolated for unit tests; Vitest coverage for the pure layer
+
+## Phase 2 — Design system
+
+- [x] Fonts via `next/font`: Fraunces (Latin display), Vazirmatn (Persian UI/body), Noto Naskh Arabic (Arabic/Persian classical serif), JetBrains Mono; CSS variables wired to Tailwind theme
+- [x] Token system in `globals.css`: surfaces, ink, muted, line, saffron/turquoise/rose accents, orbit colors, radii, shadows, motion durations; `[data-theme="light"]` overrides
+- [x] Base styles: selection, focus-visible ring, scrollbar, skip-link, reduced-motion fallbacks, balanced headings
+- [x] Reusable primitives: `OrbitBadge`, `OrbitGlyph`/`BrandMark`, `Sigil`, `GlimpseCard`, `Reveal` (IntersectionObserver, no-JS visible), `ThemeToggle`, `LocaleSwitcher`
+- [x] Extend custom icon set (24×24, stroke 1.5, `currentColor`): `SearchIcon`, `ArrowIcon`, `ArrowUpRightIcon`, `MoonIcon`, `SunIcon`, `MenuIcon`, `CloseIcon`, `CopyIcon`, `CheckIcon`, `SparkIcon`, `ClockIcon`, `GlobeIcon`, `FeatherIcon`
+- [x] No hardcoded palette colors in components — CSS variables / semantic classes only
+
+## Phase 3 — Site chrome
+
+- [x] `Header`: glass-on-scroll, brand sigil logomark, nav (Home / Atlas / Support), locale switcher, theme toggle, mobile sheet menu
+- [x] `Footer`: colophon, orbit links, GitHub/Lesan links, locale links, "built with Lesan + Next.js" line
+- [x] `[locale]/layout.tsx`: fonts, metadata template, theme bootstrap script (no FOUC), skip link, header/footer
+- [x] `[locale]/not-found.tsx` (root unknown paths fall through to the framework `/_not-found` or the localized one via proxy)
+- [x] `sitemap.ts`, `robots.ts`, locale metadata with `alternates`, OG/Twitter tags
+
+## Phase 4 — Home page (Observatory)
+
+- [x] **Hero:** Glimpse Field canvas behind/around an editorial composition; brand wordmark in Arabic/Persian calligraphic display + Latin serif; tagline; two CTAs; stat list; featured glimpse card; orbit rings; scroll cue
+- [x] **Current focus strip:** five orbit cards with glyphs, numerals, and short descriptors
+- [x] **Latest Glimpses:** asymmetric editorial grid with constellation sigils, index numbers, orbit, title, summary, reading time; featured first post spans larger
+- [x] **Atlas preview:** embedded interactive constellation explorer (shared component with `/blog`)
+- [x] **Commonplace Deck:** tabbed fragments (Ayah / Verse / Proof / Code) with source and reflection
+- [x] **Support teaser:** "Keep the lamp lit" band linking to `/support`
+- [x] Motion: staggered reveals, subtle parallax on sigils, hover states; all disabled under `prefers-reduced-motion`
+
+## Phase 5 — Atlas (`/blog`)
+
+- [x] `AtlasExplorer` client component: deterministic orbit clusters, resonance lines, hover/focus preview, click-to-open, keyboard support, search (with Persian/Arabic normalization), orbit filter, RTL-aware
+- [x] Mobile layout: map degrades gracefully with selected-panel below and catalogue always accessible
+- [x] Editorial list below the map with all posts, readable metadata, empty-search state
+- [x] Page metadata + intro copy in three locales
+- [x] `?orbit=` deep-link from home orbit cards
+
+## Phase 6 — Reading experience (`/blog/[slug]`)
+
+- [x] `generateStaticParams` for fallback slugs × locales; `generateMetadata` localized; `revalidate` on backend fetch
+- [x] Article hero: large sigil, "Glimpse No.", orbit badge, title, summary, date, reading time, original-language note
+- [x] `ArticleBody` block renderer + prose styles (drop cap, verse, ayah, callout, equation, code, list, links)
+- [x] `ReadingRail` client component: scroll progress thread + active section + copy link
+- [x] Related glimpses (shared tags → same orbit), prev/next, back-to-atlas
+- [x] JSON-LD `BlogPosting`; not-found handling for unknown slugs
+- [x] RTL/LTR correctness for mixed Persian/Arabic/Latin/math content
+
+## Phase 7 — Support page
+
+- [x] Redesign as "Keep the lamp lit": editorial hero, open-source philosophy with pull quote, contribution links from backend with graceful fallback, transparency note
+- [x] Preserve required sections: Open Source Philosophy + Contribution Links
+- [x] Real data wiring: `donationLink.gets` via fixed `AppApi`; visible/active links render with localized titles
+
+## Phase 8 — Verification & polish
+
+- [x] `pnpm typecheck` clean (zero `any`)
+- [x] `pnpm build` passes
+- [x] Unit tests pass (`vitest run`) — 4 files, 19 tests
+- [x] Boot backend against throwaway Mongo, seed published + draft posts, verify real Server Action data path (`gets`, `getBySlug`, `donationLink.gets`) and draft protection
+- [x] Run production server and inspect `/fa`, `/en`, `/ar`, `/blog`, a post page, `/support` in light/dark and RTL/LTR (screenshots)
+- [x] Check reduced-motion, keyboard navigation, focus states, contrast, mobile overflow (no horizontal scroll, no console errors)
+- [x] Update docs: `front/docs/summary.md`, `front/docs/plans/01-frontend-scaffolding.md`, progress log below
+- [x] Append dated note to workspace memory
+
+## Acceptance gates
+
+1. Three locales render with correct `dir`, translated chrome, and localized post content with documented fallback.
+2. Home, Atlas, article, and Support pages look intentional at 390px, 1440px (and the responsive classes cover 375/768/1280).
+3. Backend communication goes **only** through Server Actions → `AppApi` → `POST /lesan`; no client `fetch` to the backend.
+4. No `any`; strict TypeScript; no `dangerouslySetInnerHTML`.
+5. Backend unavailable → curated content still renders; backend available with published posts → backend content takes precedence in lists, and curated slugs remain reachable by direct URL as fallback.
+6. Draft posts never appear in public lists or by-slug reads (verified against a live backend).
+7. Motion respects `prefers-reduced-motion`; theme toggle persists and causes no flash.
+
+## File map (as built)
+
+```
+front/src/
+├── proxy.ts                          # Next 16 locale negotiation
+├── app/
+│   ├── globals.css                   # Tailwind 4 + tokens + prose + animations
+│   ├── sitemap.ts / robots.ts
+│   └── [locale]/
+│       ├── layout.tsx                # fonts, theme bootstrap, chrome
+│       ├── page.tsx                  # Observatory home
+│       ├── not-found.tsx
+│       ├── blog/page.tsx             # Atlas
+│       ├── blog/[slug]/page.tsx      # Glimpse reading view
+│       └── support/page.tsx
+├── components/
+│   ├── chrome/                       # Header, Footer, ThemeToggle, LocaleSwitcher
+│   ├── home/                         # Hero, GlimpseField, LatestGlimpses, CommonplaceDeck, SupportBand
+│   ├── atlas/                        # AtlasExplorer
+│   ├── blog/                         # Sigil, OrbitGlyph, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
+│   └── ui/                           # Reveal, icons
+├── content/                          # orbits.ts, glimpses.ts, commonplaces.ts
+├── lib/                              # api.ts, actions.ts, content.ts, sigil.ts, markdown.ts, atlas.ts, format.ts, site.ts
+│   └── __tests__/                    # markdown, sigil, atlas, content
+└── types/content.ts
+```
+
+## Progress log
+
+- 2026-12-14 — Plan and meta-prompt created before implementation. Concept selected: **Observatory of Glimpses** (digital-garden atlas + deterministic constellation sigils + editorial reading + dual Night/Manuscript themes). No product code touched yet.
+- 2026-12-14 — Foundation complete: Next 16 `proxy.ts`, Tailwind 4, verified Lesan `/lesan` transport, `getBySlug` draft filter in `back/`, typed content repository with trilingual curated fallback, pure parsers/layout modules, and Vitest suite (19 tests).
+- 2026-12-14 — Design system, chrome, home, Atlas, article, support, sitemap/robots, favicon, and three-locale messages implemented.
+- 2026-12-14 — Verified against a throwaway MongoDB + Lesan backend: seeded published + draft posts and donation links; confirmed published post wins in `/en/blog` and renders localized at `/fa`, `/en`, `/ar`; draft returns 404 and is absent from lists; `/en/support` renders backend donation links. Visual QA at 1440px and 390px in dark, light, and Persian RTL; zero horizontal overflow and zero console errors. Fixed bidi ordering of `#tag` chips in RTL (`dir="ltr"`).
