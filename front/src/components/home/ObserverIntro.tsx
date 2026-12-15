@@ -109,7 +109,7 @@ export async function ObserverIntro({ locale }: ObserverIntroProps) {
 
             <div className="mt-7 max-w-2xl space-y-5 text-[0.98rem] leading-9 text-ink-soft">
               <p>{t("p1")}</p>
-              <p>{t("p2")}</p>
+              <p className="whitespace-pre-line">{t("p2")}</p>
             </div>
 
             <blockquote className="my-7 max-w-2xl border-s-2 border-saffron ps-5 font-display text-[clamp(1.3rem,2.1vw,1.7rem)] italic leading-[1.6] text-ink">

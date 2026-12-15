@@ -31,7 +31,7 @@ export function absoluteUrl(locale: Locale, path = "/"): string {
 }
 
 export const SITE_DESCRIPTION: Record<Locale, string> = {
-  fa: "رصدخانهٔ لمحات — وبلاگ شخصی سید امیرمسعود حسینی دربارهٔ قرآن، شعر فارسی، ریاضیات و الگوریتم، برنامه‌نویسی و فلسفهٔ نظری هوش مصنوعی.",
-  en: "The Observatory of Glimpses — Seyyed Amir Masoud Hosseini's personal blog on the Quran, Persian poetry, mathematics and algorithms, programming, and the theoretical philosophy of AI.",
-  ar: "مرصد اللمحات — مدوّنة سيّد أمير مسعود حسيني الشخصية في القرآن والشعر الفارسي والرياضيات والخوارزميات والبرمجة والفلسفة النظرية للذكاء الاصطناعي.",
+  fa: "رصدخانهٔ لمحات — وبلاگ شخصی سید امیر حسینی دربارهٔ فلسفه، هوش مصنوعی، ریاضیات، برنامه‌نویسی، وحی و شعر.",
+  en: "The Observatory of Glimpses — Seyyed Amir Hosseini's personal blog on philosophy, artificial intelligence, mathematics, programming, revelation, and poetry.",
+  ar: "مرصد اللمحات — مدوّنة سيّد أمير حسيني الشخصية في الفلسفة والذكاء الاصطناعي والرياضيات والبرمجة والوحي والشعر.",
 };
