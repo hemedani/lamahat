@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import { IBM_Plex_Sans_Arabic, JetBrains_Mono, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
@@ -9,6 +9,7 @@ import { routing, dirFor, type Locale } from "@/i18n/routing";
 import { Header } from "@/components/chrome/Header";
 import { Footer } from "@/components/chrome/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import "../globals.css";
 
 /**
@@ -50,9 +51,6 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-/** Applied before first paint so the persisted theme never flashes. */
-const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("lamahat-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}else{document.documentElement.dataset.theme="dark"}}catch(e){document.documentElement.dataset.theme="dark"}})();`;
-
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -88,10 +86,10 @@ export async function generateMetadata({
     creator: "Seyyed Amir Masoud Hosseini",
     keywords:
       typedLocale === "fa"
-        ? ["لمحات", "وبلاگ", "قرآن", "شعر فارسی", "ریاضیات", "هوش مصنوعی", "لسان"]
+        ? ["لمحات", "وبلاگ", "فلسفه", "هوش مصنوعی", "ریاضیات", "برنامه‌نویسی", "وحی", "شعر"]
         : typedLocale === "ar"
-          ? ["لمحات", "مدونة", "القرآن", "الشعر الفارسي", "الرياضيات", "الذكاء الاصطناعي", "لسان"]
-          : ["Lamahat", "blog", "Quran", "Persian poetry", "mathematics", "AI philosophy", "Lesan"],
+          ? ["لمحات", "مدونة", "الفلسفة", "الذكاء الاصطناعي", "الرياضيات", "البرمجة", "الوحي", "الشعر"]
+          : ["Lamahat", "blog", "philosophy", "artificial intelligence", "mathematics", "programming", "revelation", "poetry"],
     alternates: {
       canonical: "/",
       languages: {
@@ -136,23 +134,22 @@ export default async function LocaleLayout({
   const dir = dirFor(typedLocale);
   const messages = await getMessages();
   const t = await getTranslations({ locale: typedLocale, namespace: "common" });
+  // The theme cookie is rendered straight into <html data-theme>, so the
+  // persisted theme is present at first paint with no inline bootstrap script.
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
     <html
       lang={typedLocale}
       dir={dir}
-      data-theme="dark"
+      data-theme={theme}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${estedad.variable} ${jakarta.variable} ${plexArabic.variable} ${naskh.variable} ${jetbrains.variable}`}
     >
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
           attributes onto <body> before React hydrates. */}
       <body className="min-h-dvh antialiased" suppressHydrationWarning>
-        {/* `beforeInteractive` inline scripts are hoisted into <head> by Next.js
-            and run before paint, so the persisted theme never flashes. */}
-        <Script id="lamahat-theme-bootstrap" strategy="beforeInteractive">
-          {THEME_BOOTSTRAP}
-        </Script>
         <div className="site-backdrop" aria-hidden="true" />
         <a
           href="#main-content"
@@ -161,7 +158,7 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider messages={messages}>
-          <Header />
+          <Header theme={theme} />
           {children}
           <Footer locale={typedLocale} />
         </NextIntlClientProvider>

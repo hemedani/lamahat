@@ -1,32 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { MoonIcon, SunIcon } from "@/components/ui/icons";
+import { THEME_COOKIE, THEME_COOKIE_MAX_AGE, type Theme } from "@/lib/theme";
 
-type Theme = "dark" | "light";
-
-/** Night (Observatory) ↔ light (Manuscript) toggle with persisted preference. */
-export function ThemeToggle({ className = "" }: { className?: string }) {
+/**
+ * Night (Observatory) ↔ light (Manuscript) toggle.
+ *
+ * The theme is seeded from the server (`<html data-theme>` is rendered from the
+ * cookie), so there is no hydration flicker. Toggling updates the DOM at once
+ * and writes the cookie, which the next server render reads.
+ */
+export function ThemeToggle({
+  initialTheme = "dark",
+  className = "",
+}: {
+  initialTheme?: Theme;
+  className?: string;
+}) {
   const t = useTranslations("common");
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    setTheme(current);
-  }, []);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.dataset.theme = next;
-    try {
-      window.localStorage.setItem("lamahat-theme", next);
-    } catch {
-      /* storage unavailable — theme still applies for this page view */
-    }
+    // Cookie (not localStorage) so the server can render the right theme on the
+    // very first paint of the next request.
+    document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; SameSite=Lax`;
   };
 
   const label = theme === "dark" ? t("themeToLight") : t("themeToDark");
@@ -39,7 +41,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       title={label}
       className={`grid h-9 w-9 place-items-center rounded-full border border-line text-ink-soft transition-all duration-300 hover:border-line-strong hover:text-ink ${className}`}
     >
-      {mounted && theme === "light" ? <MoonIcon size={17} /> : <SunIcon size={17} />}
+      {theme === "light" ? <MoonIcon size={17} /> : <SunIcon size={17} />}
     </button>
   );
 }

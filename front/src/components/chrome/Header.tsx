@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/blog/OrbitGlyph";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
+import type { Theme } from "@/lib/theme";
 
 interface NavItem {
   href: "/" | "/blog" | "/support";
@@ -25,7 +26,7 @@ function isActive(pathname: string, href: NavItem["href"]): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header() {
+export function Header({ theme = "dark" }: { theme?: Theme }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -99,7 +100,7 @@ export function Header() {
         {/* Controls */}
         <div className="flex items-center gap-2">
           <LocaleSwitcher className="hidden md:inline-flex" />
-          <ThemeToggle />
+          <ThemeToggle initialTheme={theme} />
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
