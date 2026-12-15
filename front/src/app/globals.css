@@ -25,7 +25,9 @@
   --rose: #e37c8e;
   --iris: #a291f5;
   --sky: #7fb8f2;
+  --clay: #d99a72;
 
+  --orbit-philosophy: var(--clay);
   --orbit-quran: var(--saffron);
   --orbit-poetry: var(--rose);
   --orbit-mathematics: var(--turquoise);
@@ -61,7 +63,9 @@
   --rose: #ad3b52;
   --iris: #5946b4;
   --sky: #1d60a8;
+  --clay: #a85f34;
 
+  --orbit-philosophy: var(--clay);
   --orbit-quran: var(--saffron);
   --orbit-poetry: var(--rose);
   --orbit-mathematics: var(--turquoise);

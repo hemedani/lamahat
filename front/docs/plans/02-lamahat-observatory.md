@@ -15,10 +15,10 @@ progress log at the bottom records how each was verified.
 
 1. **Glimpse Field (hero):** a custom canvas constellation of drifting points that connect by proximity and lean toward the pointer. Seeded, theme-aware, reduced-motion-safe, paused when off-screen.
 2. **Constellation Sigils:** every post's visual identity is a deterministic SVG constellation derived from its slug (same post → same sky, forever). No stock cover images required.
-3. **The Atlas (`/blog`):** an interactive node map grouped into five orbits — Quran, Poetry, Mathematics, AI Philosophy, Programming. Posts sharing tags are linked by faint "resonance" lines. Hover/focus previews; click opens; search + orbit filters work in all locales and RTL.
+3. **The Atlas (`/blog`):** an interactive node map grouped into six orbits — Philosophy, AI, Mathematics, Programming, Revelation, Poetry. Posts sharing tags are linked by faint "resonance" lines. Hover/focus previews; click opens; search + orbit filters work in all locales and RTL.
 4. **Commonplace Deck:** a four-card "commonplace book" on the home page — an ayah, a Persian verse, a proof/equation, a line of code — each with source and a short reflection. Reflects the owner's actual reading life.
 5. **Guided reading:** sticky reading rail with section wayfinding, a luminous progress thread, generated table of contents, copy-link action, related glimpses, prev/next navigation, and structured `BlogPosting` JSON-LD.
-6. **Night / Manuscript themes:** dark "Observatory" (default) and light "Manuscript" theme, driven entirely by CSS custom properties, persisted in `localStorage`, applied before paint.
+6. **Night / Manuscript themes:** dark "Observatory" (default) and light "Manuscript" theme, driven entirely by CSS custom properties, persisted in a cookie (`lamahat-theme`) and rendered server-side into `<html data-theme>` so it applies on first paint without any inline script.
 7. **Editorial block renderer:** a safe, dependency-free content parser supporting headings, paragraphs, blockquotes, verse blocks, insight callouts, equations, fenced code, lists, and inline emphasis/code/links. No `dangerouslySetInnerHTML`.
 8. **Bilingual art direction:** Latin display serif + Persian/Arabic display and text faces loaded through `next/font`, with RTL-first logical layout everywhere.
 
@@ -61,7 +61,7 @@ progress log at the bottom records how each was verified.
 
 - [x] `Header`: glass-on-scroll, brand sigil logomark, nav (Home / Atlas / Support), locale switcher, theme toggle, mobile sheet menu
 - [x] `Footer`: colophon, orbit links, GitHub/Lesan links, locale links, "built with Lesan + Next.js" line
-- [x] `[locale]/layout.tsx`: fonts, metadata template, theme bootstrap script (no FOUC), skip link, header/footer
+- [x] `[locale]/layout.tsx`: fonts, metadata template, theme read from cookie into `<html data-theme>` (no FOUC, no inline script), skip link, header/footer
 - [x] `[locale]/not-found.tsx` (root unknown paths fall through to the framework `/_not-found` or the localized one via proxy)
 - [x] `sitemap.ts`, `robots.ts`, locale metadata with `alternates`, OG/Twitter tags
 
@@ -129,7 +129,7 @@ front/src/
 │   ├── globals.css                   # Tailwind 4 + tokens + prose + animations
 │   ├── sitemap.ts / robots.ts
 │   └── [locale]/
-│       ├── layout.tsx                # fonts, theme bootstrap, chrome
+│       ├── layout.tsx                # fonts, theme cookie, chrome
 │       ├── page.tsx                  # Observatory home
 │       ├── not-found.tsx
 │       ├── blog/page.tsx             # Atlas
@@ -156,3 +156,4 @@ front/src/
 - 2026-12-14 — Verified against a throwaway MongoDB + Lesan backend: seeded published + draft posts and donation links; confirmed published post wins in `/en/blog` and renders localized at `/fa`, `/en`, `/ar`; draft returns 404 and is absent from lists; `/en/support` renders backend donation links. Visual QA at 1440px and 390px in dark, light, and Persian RTL; zero horizontal overflow and zero console errors. Fixed bidi ordering of `#tag` chips in RTL (`dir="ltr"`).
 - 2026-12-14 — Added **"The Observer"** intro section after the hero (`ObserverIntro.tsx`, `about` namespace in all three locales). Portrait `khodam.jpg` was cropped and graded with PhotoCraft (via its MCP server) into two theme-matched assets: `khodam-observatory.webp` (dark) and `khodam-manuscript.webp` (warm print for light), swapped by CSS per theme; light theme renders it as a mounted paper print. Verified in en/fa/ar, dark/light, desktop and mobile.
 - 2026-12-15 — Typography & identity pass. All Persian text now uses **Estedad** (variable, Farsi digits, local WOFF2); English uses **Plus Jakarta Sans** and Arabic uses **IBM Plex Sans Arabic** to match Estedad's compact low-contrast sans voice; **Noto Naskh Arabic** is reserved for Quranic verse cards. A single `--font-script` locale switch drives body, display and Arabic-script utilities. The Star-of-David-looking symbol was replaced with an original six-fold Iranian-Islamic **Shamse** rosette generated in `design/brand/generate-mark.py`, drawn with VectorCraft (`vectorcraft-cli run --commands design/brand/commands.json`), exported to `public/brand-mark.svg` and `public/favicon.svg`, mirrored as `BrandMark.tsx` (`currentColor`), and reduced to the `shamse` orbit glyph. Verified in fa/en/ar, dark/light, desktop/mobile.
+- 2026-12-15 — Theme persistence refactor to remove the React 19 dev error `Encountered a script tag while rendering React component`. The `beforeInteractive` inline bootstrap script is gone; the theme now lives in the `lamahat-theme` cookie (`src/lib/theme.ts`), is read with `cookies()` in `src/app/[locale]/layout.tsx` and rendered straight into `<html data-theme>`, and `ThemeToggle` takes `initialTheme` from `Header` and writes the cookie on toggle. First paint is still flash-free and the persisted theme survives reloads and locale switches. Trade-off: reading the cookie opts the locale routes into dynamic rendering (`ƒ` in the build summary) — acceptable for a backend-driven blog. Verified: typecheck, 19 tests, production build, and a dev-mode headless Chrome run with zero console errors/warnings and no script-tag message.

@@ -12,7 +12,7 @@ The product is designed as an **Observatory of Glimpses** — see
 
 | Route | Purpose |
 |---|---|
-| `/[locale]` | Observatory home: hero + Glimpse Field, five orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
+| `/[locale]` | Observatory home: hero + Glimpse Field, six orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
 | `/[locale]/support` | "Keep the lamp lit": philosophy, contribution links (backend with fallback), transparency pillars |
@@ -42,7 +42,7 @@ front/
     │   ├── fonts/         Estedad variable WOFF2 (Farsi digits) + OFL note
     │   ├── sitemap.ts / robots.ts
     │   └── [locale]/
-    │       ├── layout.tsx          fonts, theme bootstrap, header/footer, metadata
+    │       ├── layout.tsx          fonts, theme cookie, header/footer, metadata
     │       ├── page.tsx            Observatory home
     │       ├── not-found.tsx       branded 404
     │       ├── blog/page.tsx       Atlas
@@ -123,7 +123,9 @@ front/
   elements — no `dangerouslySetInnerHTML`.
 - **Icons**: 24×24 viewBox, stroke 1.5, `currentColor`, optically centred.
 - **Themes**: `data-theme="light"` on `<html>` switches to the Manuscript palette; preference is
-  persisted in `localStorage` (`lamahat-theme`) and applied before paint.
+  persisted in a cookie (`lamahat-theme`, contract in `src/lib/theme.ts`), read server-side in
+  `src/app/[locale]/layout.tsx` and rendered into `<html data-theme>` so it applies on first paint
+  with no inline bootstrap script. `ThemeToggle` writes the cookie and updates the DOM immediately.
 
 ## Scripts
 
