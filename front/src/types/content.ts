@@ -9,13 +9,14 @@ export interface LocalizedText {
   ar?: string;
 }
 
-/** The five orbits of the observatory. */
+/** The six orbits of the observatory. */
 export type OrbitSlug =
-  | "quran"
-  | "poetry"
+  | "philosophy"
+  | "ai"
   | "mathematics"
-  | "ai-philosophy"
-  | "programming";
+  | "programming"
+  | "quran"
+  | "poetry";
 
 /** A small glyph identifier rendered by `OrbitGlyph`. */
 export type OrbitGlyph =
@@ -23,7 +24,8 @@ export type OrbitGlyph =
   | "reed"
   | "compass"
   | "lamp"
-  | "braces";
+  | "braces"
+  | "scale";
 
 export interface Orbit {
   slug: OrbitSlug;

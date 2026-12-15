@@ -13,7 +13,7 @@ export const GLIMPSE_SOURCES: readonly GlimpseSource[] = [
   {
     slug: "the-lamp-and-the-map",
     selectedLanguage: "en",
-    orbit: "ai-philosophy",
+    orbit: "ai",
     publishedAt: "2026-12-10T09:00:00.000Z",
     tags: [
       tag("philosophy-of-ai", "philosophy of AI"),
@@ -602,7 +602,7 @@ const glimpse = model("glimpse", {
   {
     slug: "the-quiet-machine",
     selectedLanguage: "en",
-    orbit: "ai-philosophy",
+    orbit: "philosophy",
     publishedAt: "2026-09-29T09:00:00.000Z",
     tags: [
       tag("consciousness", "consciousness"),

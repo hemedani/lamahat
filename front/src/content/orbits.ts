@@ -2,42 +2,42 @@ import type { Locale } from "@/i18n/routing";
 import type { GlimpseTag, LocalizedText, Orbit, OrbitSlug } from "@/types/content";
 
 /**
- * The five orbits of Lamahat. Order is intentional: it drives the Atlas layout,
+ * The six orbits of Lamahat. Order is intentional: it drives the Atlas layout,
  * filter chips, and numbering.
  */
 export const ORBITS: readonly Orbit[] = [
   {
-    slug: "quran",
+    slug: "philosophy",
     numeral: "I",
-    accentVar: "--orbit-quran",
-    glyph: "shamse",
-    name: { fa: "وحی", en: "Revelation", ar: "الوحي" },
+    accentVar: "--orbit-philosophy",
+    glyph: "scale",
+    name: { fa: "فلسفه", en: "Philosophy", ar: "الفلسفة" },
     short: {
-      fa: "خواندنِ متن، فروتنیِ فهم",
-      en: "Reading the text, humbling the reading",
-      ar: "قراءة النص وتواضع الفهم",
+      fa: "پرسش، وجود، و مرزهای اندیشه",
+      en: "Question, existence, and the edges of thought",
+      ar: "السؤال والوجود وحدود الفكر",
     },
     description: {
-      fa: "تأمل در قرآن به‌عنوان متنی که پیش از تفسیر ما هست؛ دربارهٔ معنا، هرمنوتیک و حدود خوانش.",
-      en: "Reflections on the Quran as a text that precedes our interpretation — meaning, hermeneutics, and the limits of reading.",
-      ar: "تأمّلات في القرآن كنصٍ يسبق تأويلنا — المعنى والتأويل وحدود القراءة.",
+      fa: "از متافیزیک و اخلاق تا فلسفهٔ ذهن؛ پرسش‌هایی که پیش از هر پاسخ ایستاده‌اند.",
+      en: "From metaphysics and ethics to the philosophy of mind — questions that stand before any answer.",
+      ar: "من الميتافيزيقا والأخلاق إلى فلسفة الذهن — أسئلة تقف قبل كلّ جواب.",
     },
   },
   {
-    slug: "poetry",
+    slug: "ai",
     numeral: "II",
-    accentVar: "--orbit-poetry",
-    glyph: "reed",
-    name: { fa: "شعر", en: "Poetry", ar: "الشعر" },
+    accentVar: "--orbit-ai",
+    glyph: "lamp",
+    name: { fa: "هوش مصنوعی", en: "Artificial Intelligence", ar: "الذكاء الاصطناعي" },
     short: {
-      fa: "نی، آتش، و آنچه ترجمه نمی‌شود",
-      en: "The reed, the fire, and the untranslatable",
-      ar: "القصبة والنار وما لا يُترجَم",
+      fa: "ذهن، معنا، و مسئولیتِ ماشین",
+      en: "Mind, meaning, and the responsibility of machines",
+      ar: "العقل والمعنى ومسؤولية الآلة",
     },
     description: {
-      fa: "از مولانا و حافظ تا زبان معاصر؛ شعر جایی است که معنا پیش از استدلال رخ می‌دهد.",
-      en: "From Rumi and Hafez to the contemporary tongue — poetry is where meaning happens before argument.",
-      ar: "من الرومي والحافظ إلى اللغة المعاصرة — حيث يحدث المعنى قبل البرهان.",
+      fa: "پرسش‌های بنیادین دربارهٔ فهم، قصد، آگاهی و اینکه یک ماشینِ سخنگو دقیقاً چه چیزی دارد.",
+      en: "Foundational questions about understanding, intention, consciousness, and what a speaking machine actually has.",
+      ar: "أسئلة تأسيسية عن الفهم والقصد والوعي وما تملكه الآلة المتكلّمة فعلًا.",
     },
   },
   {
@@ -58,25 +58,8 @@ export const ORBITS: readonly Orbit[] = [
     },
   },
   {
-    slug: "ai-philosophy",
-    numeral: "IV",
-    accentVar: "--orbit-ai",
-    glyph: "lamp",
-    name: { fa: "فلسفهٔ هوش مصنوعی", en: "AI Philosophy", ar: "فلسفة الذكاء الاصطناعي" },
-    short: {
-      fa: "ذهن، معنا، و مسئولیتِ ماشین",
-      en: "Mind, meaning, and the responsibility of machines",
-      ar: "العقل والمعنى ومسؤولية الآلة",
-    },
-    description: {
-      fa: "پرسش‌های بنیادین دربارهٔ فهم، قصد، آگاهی و اینکه یک ماشینِ سخنگو دقیقاً چه چیزی دارد.",
-      en: "Foundational questions about understanding, intention, consciousness, and what a speaking machine actually has.",
-      ar: "أسئلة تأسيسية عن الفهم والقصد والوعي وما تملكه الآلة المتكلّمة فعلًا.",
-    },
-  },
-  {
     slug: "programming",
-    numeral: "V",
+    numeral: "IV",
     accentVar: "--orbit-code",
     glyph: "braces",
     name: { fa: "برنامه‌نویسی", en: "Programming", ar: "البرمجة" },
@@ -91,11 +74,45 @@ export const ORBITS: readonly Orbit[] = [
       ar: "عن لسان وتصميم اللغات والأنماط وفكرة أن كل مخطط وعدٌ وجودي.",
     },
   },
+  {
+    slug: "quran",
+    numeral: "V",
+    accentVar: "--orbit-quran",
+    glyph: "shamse",
+    name: { fa: "وحی", en: "Revelation", ar: "الوحي" },
+    short: {
+      fa: "خواندنِ متن، فروتنیِ فهم",
+      en: "Reading the text, humbling the reading",
+      ar: "قراءة النص وتواضع الفهم",
+    },
+    description: {
+      fa: "تأمل در قرآن به‌عنوان متنی که پیش از تفسیر ما هست؛ دربارهٔ معنا، هرمنوتیک و حدود خوانش.",
+      en: "Reflections on the Quran as a text that precedes our interpretation — meaning, hermeneutics, and the limits of reading.",
+      ar: "تأمّلات في القرآن كنصٍ يسبق تأويلنا — المعنى والتأويل وحدود القراءة.",
+    },
+  },
+  {
+    slug: "poetry",
+    numeral: "VI",
+    accentVar: "--orbit-poetry",
+    glyph: "reed",
+    name: { fa: "شعر", en: "Poetry", ar: "الشعر" },
+    short: {
+      fa: "نی، آتش، و آنچه ترجمه نمی‌شود",
+      en: "The reed, the fire, and the untranslatable",
+      ar: "القصبة والنار وما لا يُترجَم",
+    },
+    description: {
+      fa: "از مولانا و حافظ تا زبان معاصر؛ شعر جایی است که معنا پیش از استدلال رخ می‌دهد.",
+      en: "From Rumi and Hafez to the contemporary tongue — poetry is where meaning happens before argument.",
+      ar: "من الرومي والحافظ إلى اللغة المعاصرة — حيث يحدث المعنى قبل البرهان.",
+    },
+  },
 ];
 
 const ORBIT_BY_SLUG = new Map<string, Orbit>(ORBITS.map((orbit) => [orbit.slug, orbit]));
 
-export const DEFAULT_ORBIT: Orbit = ORBIT_BY_SLUG.get("ai-philosophy") as Orbit;
+export const DEFAULT_ORBIT: Orbit = ORBIT_BY_SLUG.get("ai") as Orbit;
 
 export function isOrbitSlug(value: string): value is OrbitSlug {
   return ORBIT_BY_SLUG.has(value);
@@ -120,10 +137,13 @@ export function orbitFor(slug: string | undefined | null): Orbit {
     maths: "mathematics",
     algorithm: "mathematics",
     algorithms: "mathematics",
-    "ai-philosophy": "ai-philosophy",
-    ai: "ai-philosophy",
-    philosophy: "ai-philosophy",
-    "philosophy-of-ai": "ai-philosophy",
+    "ai-philosophy": "ai",
+    ai: "ai",
+    "philosophy-of-ai": "ai",
+    artificialintelligence: "ai",
+    "artificial-intelligence": "ai",
+    philosophy: "philosophy",
+    philosophia: "philosophy",
     programming: "programming",
     code: "programming",
     lesan: "programming",

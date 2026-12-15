@@ -2,7 +2,7 @@ import { ORBITS } from "@/content/orbits";
 import type { OrbitSlug } from "@/types/content";
 
 /**
- * Deterministic Atlas layout: five orbit clusters arranged around a ring.
+ * Deterministic Atlas layout: six orbit clusters arranged around a ring.
  * Coordinates live in a 0–100 space, matching a 100×100 SVG viewBox.
  */
 
@@ -34,13 +34,14 @@ export interface AtlasInput {
   tags: Array<{ slug: string }>;
 }
 
-/** Cluster anchors for the five orbits (percent of the canvas). */
+/** Cluster anchors for the six orbits (percent of the canvas). */
 export const ATLAS_CLUSTERS: readonly AtlasCluster[] = [
-  { orbit: "ai-philosophy", x: 50, y: 16, dx: 0, dy: -1 },
-  { orbit: "quran", x: 18, y: 36, dx: -0.86, dy: -0.5 },
-  { orbit: "poetry", x: 82, y: 36, dx: 0.86, dy: -0.5 },
-  { orbit: "mathematics", x: 27, y: 78, dx: -0.72, dy: 0.69 },
-  { orbit: "programming", x: 73, y: 78, dx: 0.72, dy: 0.69 },
+  { orbit: "philosophy", x: 50, y: 15, dx: 0, dy: -1 },
+  { orbit: "ai", x: 82, y: 33, dx: 0.87, dy: -0.5 },
+  { orbit: "mathematics", x: 82, y: 70, dx: 0.87, dy: 0.5 },
+  { orbit: "programming", x: 50, y: 88, dx: 0, dy: 1 },
+  { orbit: "quran", x: 18, y: 70, dx: -0.87, dy: 0.5 },
+  { orbit: "poetry", x: 18, y: 33, dx: -0.87, dy: -0.5 },
 ];
 
 const CLUSTER_BY_ORBIT = new Map<OrbitSlug, AtlasCluster>(

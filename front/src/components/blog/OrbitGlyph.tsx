@@ -75,6 +75,17 @@ export function OrbitGlyph({ glyph, size = 20, className = "" }: OrbitGlyphProps
           <path d="M10.2 12h3.6" />
         </svg>
       );
+    case "scale":
+      return (
+        <svg {...common}>
+          <path d="M12 3.5v16" />
+          <path d="M8 20.5h8" />
+          <path d="M4.5 7.5h15" />
+          <path d="M4.5 7.5 2.5 12.5h4Z" />
+          <path d="M19.5 7.5 17.5 12.5h4Z" />
+          <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
   }
 }
 

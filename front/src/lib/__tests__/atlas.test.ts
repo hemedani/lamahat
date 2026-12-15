@@ -3,9 +3,9 @@ import { buildAtlasEdges, buildAtlasNodes, orbitCounts } from "../atlas";
 import type { AtlasInput } from "../atlas";
 
 const POSTS: AtlasInput[] = [
-  { slug: "a", orbitSlug: "ai-philosophy", tags: [{ slug: "language" }, { slug: "meaning" }] },
+  { slug: "a", orbitSlug: "ai", tags: [{ slug: "language" }, { slug: "meaning" }] },
   { slug: "b", orbitSlug: "quran", tags: [{ slug: "language" }] },
-  { slug: "c", orbitSlug: "ai-philosophy", tags: [{ slug: "meaning" }] },
+  { slug: "c", orbitSlug: "ai", tags: [{ slug: "meaning" }] },
   { slug: "d", orbitSlug: "poetry", tags: [{ slug: "rumi" }] },
 ];
 
@@ -41,8 +41,8 @@ describe("atlas layout", () => {
 
   it("counts posts per canonical orbit", () => {
     const counts = orbitCounts(POSTS);
-    expect(counts).toHaveLength(5);
-    expect(counts.find((c) => c.orbit === "ai-philosophy")?.count).toBe(2);
+    expect(counts).toHaveLength(6);
+    expect(counts.find((c) => c.orbit === "ai")?.count).toBe(2);
     expect(counts.find((c) => c.orbit === "mathematics")?.count).toBe(0);
   });
 });

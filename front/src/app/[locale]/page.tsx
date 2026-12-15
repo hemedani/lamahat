@@ -35,7 +35,7 @@ export default async function HomePage({
 
       <ObserverIntro locale={typedLocale} />
 
-      {/* Five orbits */}
+      {/* Six orbits */}
       <section className="container-page py-16 md:py-24" aria-labelledby="orbits-heading">
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -50,7 +50,7 @@ export default async function HomePage({
           <p className="max-w-md text-[0.92rem] leading-8 text-muted">{t("focusIntro")}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ORBITS.map((orbit, index) => (
             <Reveal key={orbit.slug} delay={index * 60} className="h-full">
               <Link

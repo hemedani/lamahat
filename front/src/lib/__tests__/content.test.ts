@@ -41,8 +41,9 @@ describe("localized helpers", () => {
   });
 
   it("resolves orbit aliases", () => {
-    expect(orbitFor("philosophy-of-ai").slug).toBe("ai-philosophy");
+    expect(orbitFor("philosophy-of-ai").slug).toBe("ai");
+    expect(orbitFor("philosophy").slug).toBe("philosophy");
     expect(orbitFor("math").slug).toBe("mathematics");
-    expect(orbitFor("unknown-category").slug).toBe("ai-philosophy");
+    expect(orbitFor("unknown-category").slug).toBe("ai");
   });
 });
