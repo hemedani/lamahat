@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { Glimpse } from "@/types/content";
-import { ORBITS, pickLocalized } from "@/content/orbits";
+import { ORBITS } from "@/content/orbits";
 import { formatNumber, padIndex } from "@/lib/format";
 import { OrbitBadge } from "@/components/blog/OrbitBadge";
 import { OrbitGlyph } from "@/components/blog/OrbitGlyph";
@@ -14,9 +14,10 @@ interface HeroProps {
   locale: Locale;
   latest: Glimpse | null;
   total: number;
+  featured?: boolean;
 }
 
-export async function Hero({ locale, latest, total }: HeroProps) {
+export async function Hero({ locale, latest, total, featured = false }: HeroProps) {
   const t = await getTranslations({ locale, namespace: "home" });
   const tc = await getTranslations({ locale, namespace: "common" });
 
@@ -92,7 +93,7 @@ export async function Hero({ locale, latest, total }: HeroProps) {
                 className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-saffron hover:text-saffron"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-turquoise" />
-                {t("ctaLatest")}
+                {featured ? t("ctaFeatured") : t("ctaLatest")}
               </Link>
             ) : null}
           </div>
@@ -134,7 +135,9 @@ export async function Hero({ locale, latest, total }: HeroProps) {
               style={{ ["--orbit" as string]: `var(${latest.orbit.accentVar})` }}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="eyebrow eyebrow-no-rule text-[0.62rem]">{t("featureLabel")}</span>
+                <span className="eyebrow eyebrow-no-rule text-[0.62rem]">
+                  {featured ? t("featureLabel") : t("latestLabel")}
+                </span>
                 <span className="font-mono text-[0.62rem] tracking-widest text-faint">
                   01 / {padIndex(total)}
                 </span>
