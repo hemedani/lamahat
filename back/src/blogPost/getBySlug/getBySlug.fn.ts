@@ -1,11 +1,17 @@
-import type { ActFn } from "lesan";
-import { blogPost } from "../../../mod.ts";
+import { type ActFn, type Document } from "lesan";
+import { blogPost, coreApp } from "../../../mod.ts";
+import { isActiveStaff, type MyContext } from "@lib";
 
 export const getBySlugFn: ActFn = async (body) => {
   const { set: { slug }, get } = body.details;
-  // Public read: never expose drafts through the by-slug endpoint.
+  const ctx = coreApp.contextFns.getContextModel() as MyContext;
+
+  // Anonymous callers never learn whether an unpublished slug exists.
+  const filter: Document = { slug };
+  if (!isActiveStaff(ctx.user)) filter.status = "published";
+
   return await blogPost.findOne({
-    filters: { slug, status: "published" },
+    filters: filter,
     projection: get,
   });
 };

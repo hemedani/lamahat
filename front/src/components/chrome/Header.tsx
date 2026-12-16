@@ -40,7 +40,8 @@ export function Header({ theme = "dark" }: { theme?: Theme }) {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
+    const frame = requestAnimationFrame(() => setOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   useEffect(() => {
@@ -99,6 +100,16 @@ export function Header({ theme = "dark" }: { theme?: Theme }) {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
+          <Link
+            href="/admin"
+            className={`hidden rounded-full border px-4 py-2 text-[0.78rem] font-medium transition-colors duration-300 sm:inline-flex ${
+              pathname.startsWith("/admin")
+                ? "border-saffron text-saffron"
+                : "border-line text-muted hover:border-line-strong hover:text-ink"
+            }`}
+          >
+            {t("admin")}
+          </Link>
           <LocaleSwitcher className="hidden md:inline-flex" />
           <ThemeToggle initialTheme={theme} />
           <button
@@ -143,9 +154,18 @@ export function Header({ theme = "dark" }: { theme?: Theme }) {
                 );
               })}
             </nav>
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-xs text-muted">{t("menu")}</span>
-              <LocaleSwitcher size="lg" />
+            <div className="flex flex-col gap-5">
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="inline-flex w-fit rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-saffron hover:text-saffron"
+              >
+                {t("admin")}
+              </Link>
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs text-muted">{t("menu")}</span>
+                <LocaleSwitcher size="lg" />
+              </div>
             </div>
           </div>
         </div>

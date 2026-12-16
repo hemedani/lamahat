@@ -9,6 +9,7 @@ export const getsValidator = () =>
       ...pagination,
       visible: optional(boolean()),
       active: optional(boolean()),
+      all: optional(boolean()),
     }),
     get: selectStruct("donationLink", 1),
   });

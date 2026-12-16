@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { COMMONPLACES } from "@/content/commonplaces";
 import { ORBITS, pickLocalized } from "@/content/orbits";
-import { getGlimpses, toAtlasGlimpses } from "@/lib/content";
+import { getFeaturedGlimpse, getGlimpses, toAtlasGlimpses } from "@/lib/content";
 import { AtlasExplorer } from "@/components/atlas/AtlasExplorer";
 import { OrbitGlyph } from "@/components/blog/OrbitGlyph";
 import { CommonplaceDeck } from "@/components/home/CommonplaceDeck";
@@ -27,11 +27,12 @@ export default async function HomePage({
   const t = await getTranslations({ locale: typedLocale, namespace: "home" });
   const glimpses = await getGlimpses(typedLocale);
   const atlasGlimpses = toAtlasGlimpses(glimpses, typedLocale);
-  const latest = glimpses[0] ?? null;
+  const featured = await getFeaturedGlimpse(typedLocale);
+  const latest = featured ?? glimpses[0] ?? null;
 
   return (
     <main id="main-content">
-      <Hero locale={typedLocale} latest={latest} total={glimpses.length} />
+      <Hero locale={typedLocale} latest={latest} total={glimpses.length} featured={featured !== null} />
 
       <ObserverIntro locale={typedLocale} />
 

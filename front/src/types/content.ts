@@ -60,6 +60,7 @@ export interface Glimpse {
   orbit: Orbit;
   tags: GlimpseTag[];
   coverImage?: string;
+  heroLocales?: ("en" | "fa" | "ar")[];
   /** True when the resolved body is a fallback to another language. */
   isTranslated: boolean;
 }

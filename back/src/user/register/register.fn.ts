@@ -3,6 +3,7 @@ import { user } from "../../../mod.ts";
 import {
   createToken,
   hashPassword,
+  isDuplicateKeyError,
   looksLikeEmail,
   normalizeEmail,
   throwError,
@@ -23,21 +24,27 @@ export const registerFn: ActFn = async (body) => {
 
   const record = await hashPassword(password);
 
-  const inserted = await user.insertOne({
-    doc: {
-      email: normalized,
-      displayName: displayName ?? normalized.split("@")[0] ?? normalized,
-      passwordHash: record.hash,
-      passwordSalt: record.salt,
-      passwordIterations: record.iterations,
-      role: "user",
-      status: "active",
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    projection: get?.user ??
-      { _id: 1, email: 1, displayName: 1, role: 1, status: 1 },
-  });
+  let inserted;
+  try {
+    inserted = await user.insertOne({
+      doc: {
+        email: normalized,
+        displayName: displayName ?? normalized.split("@")[0] ?? normalized,
+        passwordHash: record.hash,
+        passwordSalt: record.salt,
+        passwordIterations: record.iterations,
+        role: "user",
+        status: "active",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      projection: get?.user ??
+        { _id: 1, email: 1, displayName: 1, role: 1, status: 1 },
+    });
+  } catch (error: unknown) {
+    if (isDuplicateKeyError(error)) throwError("email already exists");
+    throw error;
+  }
   if (!inserted) throwError("user was not created");
 
   const token = await createToken({ _id: String(inserted._id), role: "user" });

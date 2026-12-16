@@ -1,6 +1,6 @@
 "use server";
 
-import { AppApi, type BlogPostDTO, type DonationLinkDTO } from "./api";
+import { AppApi, type BackendLocale, type BlogPostDTO, type DonationLinkDTO } from "./api";
 import { pickLocalized } from "@/content/orbits";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedText, SupportLink } from "@/types/content";
@@ -88,6 +88,22 @@ export async function getPublishedGlimpses(): Promise<BlogPostDTO[]> {
       );
     }
     return [];
+  }
+}
+
+/** Per-locale featured post from the backend; null when unset or unavailable. */
+export async function getHeroPost(locale: BackendLocale): Promise<BlogPostDTO | null> {
+  try {
+    const row = await AppApi.blogPosts.getHero({ locale, fallback: false });
+    return row ?? null;
+  } catch (error: unknown) {
+    if (process.env.NODE_ENV !== "test") {
+      console.warn(
+        "[lamahat] blogPost.getHero unavailable — falling back to latest:",
+        error instanceof Error ? error.message : error,
+      );
+    }
+    return null;
   }
 }
 

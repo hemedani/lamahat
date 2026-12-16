@@ -10,7 +10,7 @@ export const publishFn: ActFn = async (body) => {
     filters: { _id: new ObjectId(_id as string) },
     projection: { _id: 1, publishedAt: 1 },
   });
-  if (!existing) throwError("blogPost not found");
+  if (!existing) throwError("post not found");
 
   const set: Record<string, unknown> = {
     status: "published",

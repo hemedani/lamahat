@@ -1,6 +1,6 @@
 import { type ActFn, type Document, ObjectId } from "lesan";
-import { blogPost } from "../../../mod.ts";
-import { projectionOrPure } from "@lib";
+import { blogPost, coreApp } from "../../../mod.ts";
+import { isActiveStaff, type MyContext, projectionOrPure } from "@lib";
 
 export const getsFn: ActFn = async (body) => {
   const {
@@ -13,14 +13,21 @@ export const getsFn: ActFn = async (body) => {
       categoryId,
       tagIds,
       selected_language,
+      heroLocale,
       sortBy,
       sortOrder,
     },
     get,
   } = body.details;
+  const ctx = coreApp.contextFns.getContextModel() as MyContext;
 
   const match: Document = {};
-  match.status = status ?? "published"; // public list shows published only unless filtered
+  if (!isActiveStaff(ctx.user)) {
+    // Anonymous/reader: always published, whatever status was requested.
+    match.status = "published";
+  } else if (status !== "all") {
+    match.status = status ?? "published";
+  }
   if (categoryId) match["category._id"] = new ObjectId(categoryId as string);
   if (tagIds?.length) {
     match["tags._id"] = {
@@ -28,6 +35,7 @@ export const getsFn: ActFn = async (body) => {
     };
   }
   if (selected_language) match.selected_language = selected_language;
+  if (heroLocale) match.heroLocales = heroLocale;
   if (search) match.$text = { $search: search };
 
   const pipeline: Document[] = [{ $match: match }];

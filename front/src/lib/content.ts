@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { getGlimpseBySlug, getPublishedGlimpses } from "@/lib/actions";
+import { getGlimpseBySlug, getHeroPost, getPublishedGlimpses } from "@/lib/actions";
 import type { BlogPostDTO, BackendLocale, BackendTagDTO } from "@/lib/api";
 import { GLIMPSE_SOURCES } from "@/content/glimpses";
 import { orbitFor, resolveLocalized } from "@/content/orbits";
@@ -92,6 +92,12 @@ export function resolveSource(source: GlimpseSource, locale: Locale): Glimpse {
 }
 
 /** Map a backend blogPost DTO into the view model. Returns null if unusable. */
+/** Featured glimpse for a locale, mapped from the backend hero; null when unset. */
+export async function getFeaturedGlimpse(locale: Locale): Promise<Glimpse | null> {
+  const dto = await getHeroPost(locale);
+  return dto ? mapBackendPost(dto, locale) : null;
+}
+
 export function mapBackendPost(dto: BlogPostDTO, locale: Locale): Glimpse | null {
   if (!dto || typeof dto !== "object") return null;
   const slug = typeof dto.slug === "string" ? dto.slug.trim() : "";
@@ -134,6 +140,7 @@ export function mapBackendPost(dto: BlogPostDTO, locale: Locale): Glimpse | null
     orbit: orbitFor(categorySlug),
     tags: normalizeTags(dto.tags),
     coverImage: typeof dto.coverImage === "string" ? dto.coverImage : undefined,
+    heroLocales: Array.isArray(dto.heroLocales) ? dto.heroLocales : undefined,
     isTranslated: body.translated,
   };
 }

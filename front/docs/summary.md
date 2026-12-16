@@ -8,6 +8,11 @@ The product is designed as an **Observatory of Glimpses** — see
 `docs/plans/02-lamahat-observatory.md` for the concept, and
 `docs/prompts/02-lamahat-observatory.md` for a continuation brief.
 
+An authenticated **admin panel** (`/[locale]/admin`) is implemented — see
+`docs/plans/03-admin-panel.md`. It consumes backend plan 02 capabilities: per-locale hero,
+all-status lists, draft confidentiality with staff preview, user administration, and integrity
+guards. `ADMIN_HERO` / `ADMIN_USERS` default on and can be disabled with `=false`.
+
 ## Routes
 
 | Route | Purpose |
@@ -16,6 +21,10 @@ The product is designed as an **Observatory of Glimpses** — see
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
 | `/[locale]/support` | "Keep the lamp lit": philosophy, contribution links (backend with fallback), transparency pillars |
+| `/[locale]/admin` | Staff dashboard: counts, hero state, quick actions |
+| `/[locale]/admin/{posts,categories,tags}` | Post/taxonomy CRUD; draft preview at `/admin/posts/[id]/preview` |
+| `/[locale]/admin/donations` | Admin-only donation-link CRUD |
+| `/[locale]/admin/hero`, `/admin/users` | Admin-only per-locale hero picker and user administration |
 | `/sitemap.xml`, `/robots.txt` | SEO routes |
 
 `/fa` is the default locale and is served without a prefix (`localePrefix: "as-needed"`).
@@ -146,3 +155,7 @@ RTL/LTR at desktop and mobile widths. Typography migrated to Estedad (Persian) +
 (English) + IBM Plex Sans Arabic (Arabic), with Noto Naskh Arabic kept for Quranic verses, and the
 brand symbol replaced by the original VectorCraft-drawn Shamse rosette. See
 `docs/plans/02-lamahat-observatory.md`.
+
+Admin panel and public per-locale hero wiring landed 2026-12-16 (typecheck, lint, 54 unit tests
+clean; build not re-run in that pass). Remaining polish is tracked in `docs/plans/03-admin-panel.md`
+(optional RHF/Zod layer and live RTL/device QA).
