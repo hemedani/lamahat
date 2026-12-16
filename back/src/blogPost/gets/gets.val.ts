@@ -14,10 +14,11 @@ export const getsValidator = () =>
     set: object({
       ...pagination,
       search: optional(string()),
-      status: optional(enums(["draft", "published"])),
+      status: optional(enums(["draft", "published", "all"])),
       categoryId: optional(objectIdValidation),
       tagIds: optional(array(objectIdValidation)),
       selected_language: optional(enums(["en", "fa", "ar"])),
+      heroLocale: optional(enums(["en", "fa", "ar"])),
       sortBy: optional(
         enums(["createdAt", "updatedAt", "publishedAt", "relevance"]),
       ),

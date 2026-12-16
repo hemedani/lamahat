@@ -11,6 +11,6 @@ export const unpublishFn: ActFn = async (body) => {
     update: { $set: { status: "draft", updatedAt: new Date() } },
     projection: get,
   });
-  if (!res) throwError("blogPost not found");
+  if (!res) throwError("post not found");
   return res;
 };

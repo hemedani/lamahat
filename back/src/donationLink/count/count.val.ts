@@ -5,5 +5,6 @@ export const countValidator = () =>
     set: object({
       visible: optional(boolean()),
       active: optional(boolean()),
+      all: optional(boolean()),
     }),
   });

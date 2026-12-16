@@ -1,12 +1,26 @@
 import { type ActFn, type Document, ObjectId } from "lesan";
-import { blogPost } from "../../../mod.ts";
+import { blogPost, coreApp } from "../../../mod.ts";
+import { isActiveStaff, type MyContext } from "@lib";
 
 export const countFn: ActFn = async (body) => {
-  const { set: { search, status, categoryId, tagIds, selected_language } } =
-    body.details;
+  const {
+    set: {
+      search,
+      status,
+      categoryId,
+      tagIds,
+      selected_language,
+      heroLocale,
+    },
+  } = body.details;
+  const ctx = coreApp.contextFns.getContextModel() as MyContext;
 
   const filter: Document = {};
-  filter.status = status ?? "published";
+  if (!isActiveStaff(ctx.user)) {
+    filter.status = "published";
+  } else if (status !== "all") {
+    filter.status = status ?? "published";
+  }
   if (categoryId) filter["category._id"] = new ObjectId(categoryId as string);
   if (tagIds?.length) {
     filter["tags._id"] = {
@@ -14,8 +28,8 @@ export const countFn: ActFn = async (body) => {
     };
   }
   if (selected_language) filter.selected_language = selected_language;
+  if (heroLocale) filter.heroLocales = heroLocale;
   if (search) filter.$text = { $search: search };
 
-  const qty = await blogPost.countDocument({ filter });
-  return { count: qty };
+  return await blogPost.countDocument({ filter });
 };
