@@ -6,8 +6,6 @@ import { IBM_Plex_Sans_Arabic, JetBrains_Mono, Noto_Naskh_Arabic, Plus_Jakarta_S
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, dirFor, type Locale } from "@/i18n/routing";
-import { Header } from "@/components/chrome/Header";
-import { Footer } from "@/components/chrome/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import "../globals.css";
@@ -158,9 +156,7 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider messages={messages}>
-          <Header theme={theme} />
           {children}
-          <Footer locale={typedLocale} />
         </NextIntlClientProvider>
       </body>
     </html>
