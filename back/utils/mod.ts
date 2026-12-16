@@ -1,6 +1,8 @@
 export * from "./context.ts";
 export * from "./createUpdateAt.ts";
+export * from "./filters.ts";
 export * from "./grantAccess.ts";
+export * from "./optionalAuth.ts";
 export * from "./pagination.ts";
 export * from "./password.ts";
 export * from "./projection.ts";
@@ -10,3 +12,4 @@ export * from "./setUser.ts";
 export * from "./slug.ts";
 export * from "./throwError.ts";
 export * from "./token.ts";
+export * from "./userAdmin.ts";
