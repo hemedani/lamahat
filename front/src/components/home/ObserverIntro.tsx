@@ -16,8 +16,9 @@ interface ObserverIntroProps {
 
 /**
  * "The Observer" — a short first-person introduction placed right after the
- * hero. The portrait is graded in two variants (Observatory / Manuscript) via
- * PhotoCraft and swapped by theme in CSS, so it sits naturally in both skins.
+ * hero. The engraved star-chart portrait was graded in PhotoCraft to the
+ * site's cream-and-ink palette and sits as a circular plate that reads as a
+ * mounted print in the light skin and an illuminated lens in the dark one.
  */
 export async function ObserverIntro({ locale }: ObserverIntroProps) {
   const t = await getTranslations({ locale, namespace: "about" });
@@ -41,44 +42,38 @@ export async function ObserverIntro({ locale }: ObserverIntroProps) {
           {/* Portrait */}
           <Reveal className="lg:col-span-5">
             <figure className="relative mx-auto w-full max-w-[400px]">
-              {/* Orbiting rings */}
-              <div
-                className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2"
-                aria-hidden="true"
-              >
-                <div className="animate-spin-slow absolute inset-0 rounded-full border border-dashed border-line-strong opacity-70">
-                  <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron shadow-[0_0_16px_var(--saffron)]" />
+              <div className="relative">
+                {/* Orbiting rings */}
+                <div
+                  className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                >
+                  <div className="animate-spin-slow absolute inset-0 rounded-full border border-dashed border-line-strong opacity-70">
+                    <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron shadow-[0_0_16px_var(--saffron)]" />
+                  </div>
+                  <div className="animate-spin-reverse absolute inset-[11%] rounded-full border border-dashed border-line opacity-80">
+                    <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-turquoise shadow-[0_0_14px_var(--turquoise)]" />
+                  </div>
                 </div>
-                <div className="animate-spin-reverse absolute inset-[11%] rounded-full border border-dashed border-line opacity-80">
-                  <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-turquoise shadow-[0_0_14px_var(--turquoise)]" />
-                </div>
-              </div>
 
-              <div className="observer-mount">
-                <div className="observer-portrait">
-                  <Image
-                    src="/khodam-observatory.webp"
-                    alt={t("portraitAlt")}
-                    width={880}
-                    height={1100}
-                    sizes="(max-width: 1024px) 88vw, 400px"
-                    className="observer-photo observer-photo-dark"
-                  />
-                  <Image
-                    src="/khodam-manuscript.webp"
-                    alt={t("portraitAlt")}
-                    width={880}
-                    height={1100}
-                    sizes="(max-width: 1024px) 88vw, 400px"
-                    className="observer-photo observer-photo-light"
-                  />
+                <div className="observer-mount">
+                  <div className="observer-portrait">
+                    <Image
+                      src="/observer-portrait.webp"
+                      alt={t("portraitAlt")}
+                      width={960}
+                      height={960}
+                      sizes="(max-width: 1024px) 88vw, 400px"
+                      className="observer-photo"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Floating badge */}
-              <div className="glass absolute -top-3 start-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.64rem] text-ink-soft">
-                <OrbitGlyph glyph="shamse" size={13} className="text-saffron" />
-                {t("badge")}
+                {/* Floating badge */}
+                <div className="glass absolute -top-3 start-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.64rem] text-ink-soft">
+                  <OrbitGlyph glyph="shamse" size={13} className="text-saffron" />
+                  {t("badge")}
+                </div>
               </div>
 
               <figcaption className="mt-6 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">

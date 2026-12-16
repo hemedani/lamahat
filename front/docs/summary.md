@@ -37,7 +37,7 @@ front/
 ├── package.json / tsconfig.json / postcss.config.mjs / vitest.config.mts
 ├── Dockerfile             Standalone production build
 ├── messages/{en,fa,ar}.json
-├── public/                brand-mark.svg, favicon.svg, graded portraits (khodam-*.webp)
+├── public/                brand-mark.svg, favicon.svg, engraved star-chart portrait (observer-portrait.webp)
 ├── design/brand/          generate-mark.py, commands.json (VectorCraft batch), shamse.svg/png
 ├── docs/                  plans, prompts, this summary
 └── src/
