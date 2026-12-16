@@ -26,6 +26,13 @@ export const ensureIndexes = async (db: Db): Promise<void> => {
   // Relation filters on the embedded (single) category.
   await db.collection("blogPost").createIndex({ "category._id": 1 });
 
+  // Per-locale hero lookup: published posts featuring a locale, newest first.
+  await db.collection("blogPost").createIndex({
+    heroLocales: 1,
+    status: 1,
+    publishedAt: -1,
+  });
+
   // Category / tag localized name search.
   await db.collection("category").createIndex({
     "name.fa": "text",

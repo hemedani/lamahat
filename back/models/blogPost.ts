@@ -12,6 +12,7 @@
  */
 import { coreApp } from "../mod.ts";
 import {
+  array,
   defaulted,
   enums,
   optional,
@@ -32,6 +33,8 @@ export const blogPost_pure = {
   body: localizedText,
   coverImage: optional(string()), // remote URL / upload path
   publishedAt: optional(string()), // ISO string
+  /** Locales where this post is the featured hero; absent/[] = not featured. */
+  heroLocales: optional(array(enums(["en", "fa", "ar"]))),
   ...createUpdateAt,
 };
 
