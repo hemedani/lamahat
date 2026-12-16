@@ -49,7 +49,7 @@ export async function Hero({ locale, latest, total, featured = false }: HeroProp
           </div>
 
           <h1 className="animate-rise-in mt-7" style={{ animationDelay: "80ms" }}>
-            <span className="block font-arabic text-[clamp(4.6rem,13vw,9.2rem)] font-bold leading-[0.92] tracking-tight text-ink">
+            <span className="block font-arabic text-[clamp(4rem,11vw,7.6rem)] font-bold leading-[1.2] tracking-tight text-ink">
               لمحات
             </span>
             <span className="mt-4 flex items-center gap-4">
@@ -60,14 +60,19 @@ export async function Hero({ locale, latest, total, featured = false }: HeroProp
             </span>
           </h1>
 
-          <p
-            className="animate-rise-in mt-8 max-w-[34rem] text-balance font-display text-[clamp(2rem,4.4vw,3.55rem)] font-normal leading-[1.14] text-ink"
+          <div
+            className="animate-rise-in mt-8 max-w-[36rem]"
             style={{ animationDelay: "160ms" }}
           >
-            {t("titleLead")}{" "}
-            <span className="italic text-saffron">{t("titleAccent")}</span>
-            <span className="text-turquoise">.</span>
-          </p>
+            <p className="font-display text-[clamp(0.98rem,1.5vw,1.18rem)] font-medium leading-[1.8] text-ink-soft">
+              <span className="block">{t("titleLead")}</span>
+              <span className="block">{t("titleMiddle")}</span>
+            </p>
+            <p className="mt-3 text-balance font-display text-[clamp(1.9rem,4vw,3.2rem)] font-normal leading-[1.4] text-saffron">
+              {t("titleAccent")}
+              <span className="text-turquoise">.</span>
+            </p>
+          </div>
 
           <p
             className="animate-rise-in mt-6 max-w-xl text-[0.98rem] leading-8 text-muted"

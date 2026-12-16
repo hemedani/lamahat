@@ -75,20 +75,6 @@ export async function ObserverIntro({ locale }: ObserverIntroProps) {
                   {t("badge")}
                 </div>
               </div>
-
-              <figcaption className="mt-6 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                <div className="min-w-0">
-                  <p className="font-display text-lg leading-snug text-ink">
-                    <span dir="ltr">{t("nameLatin")}</span>
-                  </p>
-                  <p className="mt-1 font-persian text-sm leading-relaxed text-muted">
-                    <span dir="rtl">{t("nameNative")}</span>
-                  </p>
-                </div>
-                <p className="text-start text-[0.66rem] uppercase tracking-[0.16em] text-faint sm:text-end">
-                  {t("captionRole")}
-                </p>
-              </figcaption>
             </figure>
           </Reveal>
 
