@@ -37,6 +37,8 @@ export interface BackendCategoryDTO {
   slug?: string;
   name?: LocalizedText;
   description?: LocalizedText;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface BackendTagDTO {
@@ -45,6 +47,8 @@ export interface BackendTagDTO {
   name?: string;
   color?: string;
   icon?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface BlogPostDTO {
@@ -56,11 +60,23 @@ export interface BlogPostDTO {
   summary?: LocalizedText;
   body?: LocalizedText;
   coverImage?: string;
+  heroLocales?: BackendLocale[];
   publishedAt?: string;
   createdAt?: string;
   updatedAt?: string;
   category?: BackendCategoryDTO;
   tags?: BackendTagDTO[];
+}
+
+export interface BackendUserDTO {
+  _id?: string;
+  email?: string;
+  displayName?: string;
+  role?: "user" | "author" | "admin";
+  status?: "active" | "suspended" | "deleted";
+  lastLoginAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface DonationLinkDTO {
@@ -86,6 +102,7 @@ export interface BlogPostProjection {
   summary?: 0 | 1;
   body?: 0 | 1;
   coverImage?: 0 | 1;
+  heroLocales?: 0 | 1;
   publishedAt?: 0 | 1;
   createdAt?: 0 | 1;
   updatedAt?: 0 | 1;
@@ -98,10 +115,11 @@ export interface BlogPostsSet {
   limit?: number;
   skip?: number;
   search?: string;
-  status?: "draft" | "published";
+  status?: "draft" | "published" | "all";
   categoryId?: string;
   tagIds?: string[];
   selected_language?: BackendLocale;
+  heroLocale?: BackendLocale;
   sortBy?: "createdAt" | "updatedAt" | "publishedAt" | "relevance";
   sortOrder?: "asc" | "desc";
 }
@@ -112,11 +130,12 @@ export interface DonationLinksSet {
   skip?: number;
   visible?: boolean;
   active?: boolean;
+  all?: boolean;
 }
 
 interface LesanRequestDetails {
-  set: Record<string, unknown>;
-  get?: Record<string, unknown>;
+  set: object;
+  get?: object;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -137,7 +156,7 @@ export async function lesanAct<TResponse>(
   model: string,
   act: string,
   details: LesanRequestDetails,
-  options?: { token?: string },
+  options?: { token?: string; fresh?: boolean },
 ): Promise<TResponse> {
   let response: Response;
   try {
@@ -153,8 +172,9 @@ export async function lesanAct<TResponse>(
         act,
         details,
       }),
-      // Short ISR window keeps public pages static while staying fresh.
-      next: { revalidate: 60 },
+      // Public reads keep a short ISR window; admin reads/mutations bypass it.
+      cache: options?.fresh ? "no-store" : undefined,
+      next: options?.fresh ? { revalidate: 0 } : { revalidate: 60 },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
   } catch (error: unknown) {
@@ -203,6 +223,40 @@ export const POST_DETAIL_PROJECTION: BlogPostProjection = {
   body: 1,
 };
 
+/** Admin lists need the hero flags and timestamps; never `{}`. */
+export const POST_ADMIN_PROJECTION: BlogPostProjection = {
+  ...POST_DETAIL_PROJECTION,
+  heroLocales: 1,
+};
+
+export const USER_PROJECTION: Record<string, 0 | 1> = {
+  _id: 1,
+  email: 1,
+  displayName: 1,
+  role: 1,
+  status: 1,
+  lastLoginAt: 1,
+  createdAt: 1,
+  updatedAt: 1,
+};
+
+export const CATEGORY_PROJECTION: Record<string, 0 | 1> = {
+  slug: 1,
+  name: 1,
+  description: 1,
+  createdAt: 1,
+  updatedAt: 1,
+};
+
+export const TAG_PROJECTION: Record<string, 0 | 1> = {
+  slug: 1,
+  name: 1,
+  color: 1,
+  icon: 1,
+  createdAt: 1,
+  updatedAt: 1,
+};
+
 export const DONATION_LINK_PROJECTION: Record<string, 0 | 1> = {
   key: 1,
   url: 1,
@@ -212,6 +266,13 @@ export const DONATION_LINK_PROJECTION: Record<string, 0 | 1> = {
   description: 1,
   ctaLabel: 1,
   order: 1,
+};
+
+/** Admin lists need visibility flags; public reads hide them via the defaults. */
+export const DONATION_LINK_ADMIN_PROJECTION: Record<string, 0 | 1> = {
+  ...DONATION_LINK_PROJECTION,
+  visible: 1,
+  active: 1,
 };
 
 export const AppApi = {
@@ -231,6 +292,11 @@ export const AppApi = {
     getBySlug: (slug: string) =>
       lesanAct<BlogPostDTO | null>("blogPost", "getBySlug", {
         set: { slug },
+        get: POST_DETAIL_PROJECTION as unknown as Record<string, unknown>,
+      }),
+    getHero: (set: { locale: BackendLocale; fallback?: boolean }) =>
+      lesanAct<BlogPostDTO | null>("blogPost", "getHero", {
+        set: { ...set },
         get: POST_DETAIL_PROJECTION as unknown as Record<string, unknown>,
       }),
   },

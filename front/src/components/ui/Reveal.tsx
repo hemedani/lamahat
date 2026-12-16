@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 type RevealTag = "div" | "section" | "article" | "li" | "span";
 
@@ -16,22 +16,25 @@ interface RevealProps {
  * collapses to a no-op under `prefers-reduced-motion`.
  */
 export function Reveal({ children, className = "", delay = 0, as = "div" }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
+  const [node, setNode] = useState<HTMLElement | null>(null);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const node = ref.current;
     if (!node) return;
 
+    let frame = requestAnimationFrame(() => setReady(true));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (reduce || typeof IntersectionObserver === "undefined") {
-      setReady(true);
-      setVisible(true);
-      return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setReady(true);
+        setVisible(true);
+      });
+      return () => cancelAnimationFrame(frame);
     }
 
-    setReady(true);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -44,20 +47,25 @@ export function Reveal({ children, className = "", delay = 0, as = "div" }: Reve
       { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [node]);
 
   const style = { "--reveal-delay": `${delay}ms` } as CSSProperties;
+  const Tag = as;
 
-  return createElement(
-    as,
-    {
-      ref,
-      className: `reveal ${className}`.trim(),
-      "data-ready": ready ? "true" : "false",
-      "data-visible": visible ? "true" : "false",
-      style,
-    },
-    children,
+  return (
+    <Tag
+      ref={setNode}
+      className={`reveal ${className}`.trim()}
+      data-ready={ready ? "true" : "false"}
+      data-visible={visible ? "true" : "false"}
+      style={style}
+    >
+      {children}
+    </Tag>
   );
 }
