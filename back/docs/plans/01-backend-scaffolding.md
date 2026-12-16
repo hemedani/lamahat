@@ -27,7 +27,7 @@ Checkable roadmap for the Lamahat Lesan backend. Tick `[ ]` → `[x]` per step.
       `count` + `blogPost.getBySlug`, `publish`, `unpublish`
 - [x] `updateRelations` clears tags on empty array (removeRelation path) and supports
       `removeCategory`
-- [ ] Slug-conflict handling on `add` (currently relies on the unique index throwing)
+- [x] Slug-conflict handling on `add` (currently relies on the unique index throwing)
 - [ ] Text-search `$text` relevance sorting exercised (index present; smoke test pending)
 
 ## Phase C — Auth & RBAC
@@ -37,8 +37,10 @@ Checkable roadmap for the Lamahat Lesan backend. Tick `[ ]` → `[x]` per step.
 - [x] `grantAccess([{ roles }])` role gate; throws on deny (verified: reader → "You can't do this";
       no token → header error)
 - [x] Auth acts: `user.register`, `user.login`, `user.getMe`, `user.createFirstAdmin` (self-closing bootstrap)
-- [ ] `optionalAuth` for elevated public reads (not yet needed — `donationLink.gets` is plain public)
-- [ ] Password reset / admin bootstrap act beyond `seed.ts`
+- [x] `optionalAuth` for elevated public reads (used by `blogPost.get`/`getBySlug`/`gets`/`count`
+      and `donationLink.gets`/`count`)
+- [x] Password reset / admin bootstrap act beyond `seed.ts` (`user.setPassword`,
+      `user.changePassword`, `user.create`, `user.update`, `user.remove`)
 
 ## Phase D — Types & tooling
 
@@ -84,3 +86,16 @@ Checkable roadmap for the Lamahat Lesan backend. Tick `[ ]` → `[x]` per step.
   `deno task seed`. Added a `donationLink.add` step so the donation assertion no longer depends on
   seed data. Verified on fresh unseeded DBs: hurl 20/20 pass; e2e.json 19 pass + 3 expected failures,
   0 problems. Gates green (128 files).
+- 2026-12-16 — Landed plan 02 (admin & hero capabilities): per-locale `heroLocales` + public
+  `blogPost.getHero` / admin `blogPost.setHero`; `blogPost.gets`/`count` `status:"all"` +
+  `heroLocale`; `donationLink.gets`/`count` `all:true` (admin-only); draft confidentiality with
+  `optionalAuth` (stale context cleared, malformed token fails); user administration acts
+  (`gets`, `count`, `get`, `create`, `update`, `setPassword`, self-service `changePassword`,
+  soft-delete `remove`, last-active-admin guard); integrity guards (in-use category/tag,
+  duplicate slug/key, required selected-language title/body, race-safe duplicate email).
+  **Deviation:** all `count` acts now return a bare number instead of `{ count }`, matching
+  `lesanAct<number>`; existing `e2e.hurl` assertion updated (`body == 1`). Docs updated in
+  `docs/summary.md` and a deviation note appended to `docs/plans/02-admin-and-hero-capabilities.md`.
+  Verified on fresh throwaway DB `lamahat_verify`: `deno check`/`lint`/`fmt:check` clean;
+  `http/e2e.hurl` 115/115; `http/e2e.json` 19 passed + 3 expected failures. Declarations regenerated
+  by boot (`typeGeneration: true`, not committed). Remaining: unit tests, `$text` relevance test.
