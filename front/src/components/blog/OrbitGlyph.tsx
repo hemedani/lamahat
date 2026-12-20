@@ -61,10 +61,13 @@ export function OrbitGlyph({ glyph, size = 20, className = "" }: OrbitGlyphProps
     case "lamp":
       return (
         <svg {...common}>
-          <path d="M12 3.2c1.8 2.1 2.7 3.8 2.7 5.2a2.7 2.7 0 0 1-5.4 0c0-1.4.9-3.1 2.7-5.2Z" />
-          <path d="M6.5 12.5h11l1.5 4.2H5Z" />
-          <path d="M9 16.7V20h6v-3.3" />
-          <path d="M10 20h4" />
+          <circle cx="12" cy="2.4" r="0.85" />
+          <path d="M12 3.25v2" />
+          <path d="M9 8.2c0-1.5 1.3-2.7 3-2.7s3 1.2 3 2.7" />
+          <path d="M7.5 8.2h9l-.7 1.7H8.2Z" />
+          <path d="M9 9.9c-1.6 1.3-2.6 3-2.6 4.9 0 2.3 1.3 4.2 3.2 5.2h4.8c1.9-1 3.2-2.9 3.2-5.2 0-1.9-1-3.6-2.6-4.9" />
+          <path d="M12 12.2c.9 1.1 1.4 2.1 1.4 2.9a1.4 1.4 0 0 1-2.8 0c0-.8.5-1.8 1.4-2.9Z" />
+          <path d="M12 20v1.5" />
         </svg>
       );
     case "braces":

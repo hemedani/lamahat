@@ -41,6 +41,22 @@
   --glow-c: rgba(162, 145, 245, 0.1);
   --grain-opacity: 0.05;
   --shadow-card: 0 24px 70px -32px rgba(0, 0, 0, 0.8);
+
+  /* Support page · fanous lantern */
+  --lamp-brass: #d9a650;
+  --lamp-brass-hi: #f7d692;
+  --lamp-brass-deep: #8a6124;
+  --lamp-glass-0: rgba(255, 228, 164, 0.92);
+  --lamp-glass-1: rgba(232, 182, 101, 0.42);
+  --lamp-glass-2: rgba(232, 182, 101, 0.06);
+  --lamp-flame-0: #fff1c4;
+  --lamp-flame-1: #ffb45e;
+  --lamp-flame-2: rgba(227, 124, 142, 0.35);
+  --lamp-glow-0: rgba(232, 182, 101, 0.5);
+  --lamp-glow-1: rgba(232, 182, 101, 0.16);
+  --lamp-glow-2: rgba(232, 182, 101, 0);
+  --lamp-arch-0: rgba(232, 182, 101, 0.09);
+  --lamp-arch-1: rgba(232, 182, 101, 0.015);
 }
 
 [data-theme="light"] {
@@ -79,6 +95,22 @@
   --glow-c: rgba(89, 70, 180, 0.07);
   --grain-opacity: 0.04;
   --shadow-card: 0 24px 60px -36px rgba(60, 45, 20, 0.4);
+
+  /* Support page · fanous lantern (engraved brass on parchment) */
+  --lamp-brass: #b07a2a;
+  --lamp-brass-hi: #e2b463;
+  --lamp-brass-deep: #6e4a16;
+  --lamp-glass-0: rgba(255, 240, 200, 0.95);
+  --lamp-glass-1: rgba(201, 132, 34, 0.36);
+  --lamp-glass-2: rgba(156, 99, 16, 0.05);
+  --lamp-flame-0: #fff8e2;
+  --lamp-flame-1: #e8892e;
+  --lamp-flame-2: rgba(173, 59, 82, 0.28);
+  --lamp-glow-0: rgba(156, 99, 16, 0.26);
+  --lamp-glow-1: rgba(156, 99, 16, 0.08);
+  --lamp-glow-2: rgba(156, 99, 16, 0);
+  --lamp-arch-0: rgba(156, 99, 16, 0.07);
+  --lamp-arch-1: rgba(156, 99, 16, 0.01);
 }
 
 @theme inline {
@@ -1184,6 +1216,353 @@ html[dir="rtl"] .reading-progress-bar {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   Support page — fanous lantern, ornaments & micro-interactions
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.fanous-svg {
+  overflow: visible;
+}
+
+.fanous-arch {
+  stroke: color-mix(in srgb, var(--saffron) 34%, var(--line));
+  stroke-width: 1.2;
+}
+
+.fanous-arch-inner {
+  fill: none;
+  stroke: color-mix(in srgb, var(--saffron) 36%, var(--line));
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+  opacity: 0.8;
+}
+
+.fanous-brass {
+  fill: color-mix(in srgb, var(--lamp-brass) 44%, var(--bg-elevated));
+  stroke: var(--lamp-brass);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.fanous-brass-line {
+  fill: none;
+  stroke: var(--lamp-brass);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.fanous-brass-line-soft {
+  fill: none;
+  stroke: var(--lamp-brass-deep);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.fanous-brass-dot {
+  fill: var(--lamp-brass-deep);
+  stroke: none;
+}
+
+.fanous-glass-body {
+  stroke: var(--lamp-brass);
+  stroke-width: 2;
+}
+
+.fanous-ring-strong {
+  fill: none;
+  stroke: var(--lamp-brass);
+  stroke-width: 3;
+}
+
+.fanous-chain-line {
+  fill: none;
+  stroke: var(--lamp-brass-deep);
+  stroke-width: 1.4;
+}
+
+.fanous-chain-bead {
+  fill: var(--lamp-brass);
+  stroke: var(--lamp-brass-deep);
+  stroke-width: 0.8;
+}
+
+.fanous-chain > circle:first-child {
+  fill: var(--lamp-brass);
+  stroke: var(--lamp-brass-deep);
+  stroke-width: 1;
+}
+
+.fanous-halo-stop-0 {
+  stop-color: var(--lamp-glow-0);
+}
+.fanous-halo-stop-1 {
+  stop-color: var(--lamp-glow-1);
+}
+.fanous-halo-stop-2 {
+  stop-color: var(--lamp-glow-2);
+}
+
+.fanous-glass-stop-0 {
+  stop-color: var(--lamp-glass-0);
+}
+.fanous-glass-stop-1 {
+  stop-color: var(--lamp-glass-1);
+}
+.fanous-glass-stop-2 {
+  stop-color: var(--lamp-glass-2);
+}
+
+.fanous-arch-stop-0 {
+  stop-color: var(--lamp-arch-0);
+}
+.fanous-arch-stop-1 {
+  stop-color: var(--lamp-arch-1);
+}
+
+.fanous-flame-stop-0 {
+  stop-color: var(--lamp-flame-0);
+}
+.fanous-flame-stop-1 {
+  stop-color: var(--lamp-flame-1);
+}
+.fanous-flame-stop-2 {
+  stop-color: var(--lamp-flame-2);
+}
+
+.fanous-flame-core-stop-0 {
+  stop-color: var(--lamp-flame-0);
+}
+.fanous-flame-core-stop-1 {
+  stop-color: var(--lamp-flame-1);
+  stop-opacity: 0.4;
+}
+
+.fanous-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--saffron) 38%, var(--line));
+  stroke-width: 1.25;
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Each ring group breathes between a barely-there glow and its base opacity */
+.fanous-ring-pulse {
+  animation: ring-flicker 5.4s ease-in-out infinite;
+}
+.fanous-ring-pulse-b {
+  animation-duration: 6.8s;
+  animation-delay: -2.2s;
+}
+.fanous-ring-pulse-c {
+  animation-duration: 8.2s;
+  animation-delay: -4.1s;
+}
+
+@keyframes ring-flicker {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fanous-orbit-dot-a {
+  fill: var(--turquoise);
+  filter: drop-shadow(0 0 6px var(--turquoise));
+}
+
+.fanous-orbit-dot-b {
+  fill: var(--rose);
+  filter: drop-shadow(0 0 6px var(--rose));
+}
+
+.fanous-star {
+  fill: currentColor;
+  stroke: none;
+  animation: star-twinkle 5.2s ease-in-out infinite;
+}
+
+.fanous-star-halo {
+  opacity: 0.16;
+}
+
+.fanous-star-core {
+  opacity: 0.85;
+}
+
+/* Top cap / base collars: lighter brass so the lantern softens at both ends */
+.fanous-soft {
+  opacity: 0.82;
+}
+
+.fanous-soft .fanous-brass {
+  fill: color-mix(in srgb, var(--lamp-brass) 24%, var(--bg-elevated));
+  stroke-width: 1;
+}
+
+.fanous-soft .fanous-brass-line {
+  stroke-width: 1;
+}
+
+.fanous-soft .fanous-brass-dot {
+  opacity: 0.7;
+}
+
+/* Quiet star scatter behind the hero and closing band */
+.starfield {
+  display: block;
+}
+
+.starfield-star {
+  animation: starfield-twinkle 5.6s ease-in-out infinite;
+}
+
+.starfield-halo {
+  fill: currentColor;
+  opacity: 0.16;
+}
+
+.starfield-core {
+  fill: currentColor;
+  opacity: 0.8;
+}
+
+@keyframes starfield-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fanous-plinth {
+  fill: none;
+  stroke: color-mix(in srgb, var(--saffron) 34%, var(--line));
+  stroke-width: 1.2;
+}
+
+.fanous-plinth circle {
+  fill: var(--lamp-brass);
+  stroke: none;
+}
+
+.fanous-halo-pulse {
+  transform-box: view-box;
+  transform-origin: 210px 366px;
+  animation: glow-breathe 5.5s ease-in-out infinite;
+}
+
+.fanous-flame {
+  transform-box: view-box;
+  transform-origin: 210px 412px;
+  animation: flame-flicker 3.2s ease-in-out infinite;
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scaleY(1.04) scaleX(0.98);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scaleY(0.97) scaleX(1.02);
+    opacity: 0.98;
+  }
+  75% {
+    transform: scaleY(1.03) scaleX(0.99);
+    opacity: 0.92;
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ornament helpers (direction-aware) */
+.ornament-rule {
+  height: 1px;
+  flex: 1 1 0;
+  min-width: 1.5rem;
+}
+.ornament-rule-start {
+  background: linear-gradient(to right, transparent, var(--line-strong));
+}
+.ornament-rule-end {
+  background: linear-gradient(to left, transparent, var(--line-strong));
+}
+html[dir="rtl"] .ornament-rule-start {
+  background: linear-gradient(to left, transparent, var(--line-strong));
+}
+html[dir="rtl"] .ornament-rule-end {
+  background: linear-gradient(to right, transparent, var(--line-strong));
+}
+.ornament-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--saffron) 60%, var(--line-strong));
+  flex: none;
+}
+
+.corner-ornament {
+  position: absolute;
+  --corner-sx: 1;
+  --corner-sy: 1;
+  transform: scale(var(--corner-sx), var(--corner-sy));
+  pointer-events: none;
+}
+.corner-end {
+  --corner-sx: -1;
+}
+.corner-bottom {
+  --corner-sy: -1;
+}
+html[dir="rtl"] .corner-start {
+  --corner-sx: -1;
+}
+html[dir="rtl"] .corner-end {
+  --corner-sx: 1;
+}
+
+.support-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .support-arrow {
+  transform: translate(2px, -2px);
+}
+html[dir="rtl"] .group:hover .support-arrow {
+  transform: translate(-2px, -2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -1202,5 +1581,13 @@ html[dir="rtl"] .reading-progress-bar {
   .reveal[data-ready="true"]:not([data-visible="true"]) {
     opacity: 1;
     transform: none;
+  }
+  .fanous-ring-pulse {
+    animation: none;
+    opacity: 0.85;
+  }
+  .fanous-star,
+  .starfield-star {
+    animation: none;
   }
 }

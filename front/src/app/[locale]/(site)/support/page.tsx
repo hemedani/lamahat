@@ -3,9 +3,23 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getDonationLinks } from "@/lib/actions";
-import { BrandMark, OrbitGlyph } from "@/components/blog/OrbitGlyph";
+import { APPS, type StoreName } from "@/content/apps";
+import { AppCard, type AppCardCopy } from "@/components/apps/AppCard";
+import { ZiwoundCard, type ZiwoundCopy } from "@/components/projects/ZiwoundCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowIcon, ArrowUpRightIcon, HeartIcon, SparkIcon } from "@/components/ui/icons";
+import { HeroLamp } from "@/components/support/HeroLamp";
+import { CornerFlourish, StarDivider } from "@/components/support/Ornament";
+import { StarField } from "@/components/support/StarField";
+import {
+  ArrowDownOrnamentIcon,
+  ArrowLongIcon,
+  ArrowUpRightOrnamentIcon,
+  CardStarIcon,
+  HeartStarIcon,
+  LampIcon,
+  QuoteMarkIcon,
+  SparkStarIcon,
+} from "@/components/support/SupportIcons";
 
 const ACCENTS = ["--saffron", "--turquoise", "--iris", "--rose"] as const;
 
@@ -19,99 +33,182 @@ export default async function SupportPage({
   setRequestLocale(typedLocale);
 
   const t = await getTranslations({ locale: typedLocale, namespace: "support" });
-  const th = await getTranslations({ locale: typedLocale, namespace: "home" });
   const links = await getDonationLinks(typedLocale);
 
-  const pillars = [
-    { title: t("transparency1Title"), body: t("transparency1Body") },
-    { title: t("transparency2Title"), body: t("transparency2Body") },
-    { title: t("transparency3Title"), body: t("transparency3Body") },
-  ];
+  const storeNames: Record<StoreName, string> = {
+    bazaar: t("storeBazaar"),
+    myket: t("storeMyket"),
+    github: t("storeGithub"),
+  };
+  const appCopy: AppCardCopy = {
+    freeLabel: t("freeLabel"),
+    comingSoon: t("comingSoon"),
+    viewSource: t("viewSource"),
+    storeNames,
+    galleryLabel: t("galleryLabel"),
+  };
+
+  const ziwoundCopy: ZiwoundCopy = {
+    tagline: t("ziwoundTagline"),
+    live: t("ziwoundLive"),
+    summary: t("ziwoundSummary"),
+    features: [
+      t("ziwoundFeature1"),
+      t("ziwoundFeature2"),
+      t("ziwoundFeature3"),
+      t("ziwoundFeature4"),
+    ],
+    cta: t("ziwoundCta"),
+    stack: t("ziwoundStack"),
+    galleryLabel: t("ziwoundGallery"),
+    shots: [t("ziwoundShot1"), t("ziwoundShot2"), t("ziwoundShot3")],
+  };
+
+  const reasons = [t("freeBody1"), t("freeBody2"), t("freeBody3")];
 
   return (
     <main id="main-content">
-      {/* Hero */}
-      <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+      {/* ── Hero · the lamp ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden pb-14 pt-28 md:pb-20 md:pt-36">
         <div
-          className="pointer-events-none absolute inset-0 -z-10 opacity-80"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-90"
           style={{
             background:
-              "radial-gradient(50% 60% at 80% 10%, color-mix(in srgb, var(--saffron) 16%, transparent), transparent 70%), radial-gradient(45% 50% at 10% 40%, color-mix(in srgb, var(--turquoise) 10%, transparent), transparent 70%)",
+              "radial-gradient(48% 55% at 78% 12%, color-mix(in srgb, var(--saffron) 18%, transparent), transparent 70%), radial-gradient(42% 48% at 10% 42%, color-mix(in srgb, var(--turquoise) 10%, transparent), transparent 70%)",
           }}
           aria-hidden="true"
         />
-        <BrandMark
-          size={520}
-          className="animate-spin-slow pointer-events-none absolute -end-40 top-10 -z-10 text-saffron opacity-[0.06]"
+        <div className="hero-grid-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <StarField
+          count={70}
+          seed={20261220}
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60"
         />
 
         <div className="container-page">
-          <Reveal className="max-w-3xl">
-            <span className="eyebrow">{t("eyebrow")}</span>
-            <h1 className="mt-5 text-balance font-display text-[clamp(3rem,7vw,5.8rem)] font-medium leading-[1.02] text-ink">
-              {t("title")}
-            </h1>
-            <p className="mt-7 max-w-2xl text-[1.02rem] leading-9 text-muted md:text-[1.1rem]">
-              {t("intro")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <Reveal className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.72rem] font-semibold text-ink-soft backdrop-blur">
+                <LampIcon size={15} className="text-saffron" />
+                {t("eyebrow")}
+              </span>
+              <h1 className="mt-7 text-balance font-display text-[clamp(2.5rem,6.4vw,5.2rem)] font-medium leading-[1.08] text-ink">
+                {t("title")}
+              </h1>
+              <StarDivider className="mt-8 max-w-md" />
+              <p className="mt-7 max-w-2xl text-[1.02rem] leading-9 text-muted md:text-[1.1rem]">
+                {t("intro")}
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href="#donate"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-[color:var(--bg)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_44px_-12px_var(--saffron)]"
+                >
+                  <HeartStarIcon size={16} />
+                  {t("heroCtaDonate")}
+                  <ArrowDownOrnamentIcon size={15} />
+                </a>
+                <a
+                  href="#apps"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-saffron hover:text-saffron"
+                >
+                  {t("heroCtaApps")}
+                  <ArrowLongIcon size={15} className="arrow-slide dir-flip" />
+                </a>
+              </div>
+            </Reveal>
 
-      {/* Philosophy */}
-      <section className="container-page py-10 md:py-16" aria-labelledby="philosophy-heading">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5">
-            <span className="eyebrow">01</span>
-            <h2
-              id="philosophy-heading"
-              className="mt-4 text-balance font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-ink"
-            >
-              {t("philosophyHeading")}
-            </h2>
-            <blockquote className="mt-8 border-s-2 border-saffron ps-5 font-display text-[clamp(1.4rem,2.4vw,1.9rem)] italic leading-[1.55] text-ink">
-              “{t("philosophyQuote")}”
-            </blockquote>
-          </Reveal>
-
-          <Reveal className="lg:col-span-7" delay={90}>
-            <div className="space-y-6 text-[1rem] leading-9 text-ink-soft">
-              <p>{t("philosophyBody1")}</p>
-              <p>{t("philosophyBody2")}</p>
-              <p>{t("philosophyBody3")}</p>
-            </div>
-            <div className="mt-8 flex items-center gap-3 text-xs text-muted">
-              <span className="h-px w-8 bg-saffron" />
-              {th("supportEyebrow")} · {th("issueLabel")}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Contribution links */}
-      <section className="container-page py-14 md:py-20" aria-labelledby="contribution-heading">
-        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <span className="eyebrow">02</span>
-            <h2
-              id="contribution-heading"
-              className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
-            >
-              {t("contributionHeading")}
-            </h2>
-            <p className="mt-4 max-w-xl text-[0.95rem] leading-8 text-muted">{t("contributionBody")}</p>
+            <Reveal className="lg:col-span-5" delay={120}>
+              <HeroLamp />
+            </Reveal>
           </div>
-          <HeartIcon size={44} className="hidden text-rose/70 md:block" />
+        </div>
+      </section>
+
+      {/* ── 01 · Giving (moved right under the hero) ────────────────────── */}
+      <section
+        id="donate"
+        className="container-page scroll-mt-24 py-12 md:py-20"
+        aria-labelledby="donate-heading"
+      >
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <span className="eyebrow">01 · {t("donateEyebrow")}</span>
+            <h2
+              id="donate-heading"
+              className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.16] text-ink"
+            >
+              {t("donateHeading")}
+            </h2>
+            <p className="mt-5 max-w-2xl text-[0.98rem] leading-8 text-muted">{t("donateIntro")}</p>
+          </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {/* Direct donation — ZarinPal gateway lands here */}
+        <Reveal className="mt-10" delay={60}>
+          <div
+            style={{ "--orbit": "var(--rose)" } as CSSProperties}
+            className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/70 p-7 md:p-10 lg:p-12"
+          >
+            <div
+              className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full opacity-[0.14] blur-3xl"
+              style={{ background: "var(--orbit)" }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 -start-20 h-64 w-64 rounded-full bg-saffron opacity-[0.09] blur-3xl"
+              aria-hidden="true"
+            />
+            <CornerFlourish
+              corner="start"
+              className="pointer-events-none absolute start-4 top-7 h-16 w-16 text-saffron/40"
+            />
+            <CornerFlourish
+              corner="end"
+              bottom
+              className="pointer-events-none absolute bottom-4 end-4 h-16 w-16 text-saffron/30"
+            />
+
+            <div className="relative flex flex-col items-start gap-9 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--orbit)]">
+                  <CardStarIcon size={14} />
+                  {t("donatePrimaryKicker")}
+                </span>
+                <h3 className="mt-5 font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-snug text-ink">
+                  {t("donatePrimaryTitle")}
+                </h3>
+                <p className="mt-4 text-[0.96rem] leading-8 text-muted">{t("donatePrimaryBody")}</p>
+              </div>
+              <div className="flex flex-col items-start gap-3">
+                <span
+                  aria-disabled="true"
+                  title={t("donateSoon")}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-dashed border-line-strong bg-surface px-6 py-3.5 text-sm font-semibold text-faint"
+                >
+                  <HeartStarIcon size={16} />
+                  {t("donatePrimaryCta")}
+                  <span className="rounded-full bg-saffron/15 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.12em] text-saffron">
+                    {t("comingSoon")}
+                  </span>
+                </span>
+                <p className="max-w-[16rem] text-[0.78rem] leading-6 text-faint">
+                  {t("donateSoon")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Other contribution links */}
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
           {links.map((link, index) => {
             const accent = ACCENTS[index % ACCENTS.length];
             return (
               <Reveal key={link.key} delay={index * 80} className="h-full">
                 <article
                   style={{ "--orbit": `var(${accent})` } as CSSProperties}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-bg-elevated/70 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[color:color-mix(in_srgb,var(--orbit)_45%,var(--line))] hover:shadow-[var(--shadow-card)] md:p-8"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.7rem] border border-line bg-bg-elevated/70 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[color:color-mix(in_srgb,var(--orbit)_45%,var(--line))] hover:shadow-[var(--shadow-card)] md:p-8"
                 >
                   <div
                     className="pointer-events-none absolute -end-16 -top-16 h-44 w-44 rounded-full opacity-15 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
@@ -119,8 +216,8 @@ export default async function SupportPage({
                     aria-hidden="true"
                   />
                   <div className="relative flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[color:var(--orbit)]">
-                      <OrbitGlyph glyph="shamse" size={12} />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[color:var(--orbit)]">
+                      <SparkStarIcon size={13} />
                       {link.provider ?? "support"}
                     </span>
                     <span className="font-mono text-[0.64rem] tracking-[0.2em] text-faint">
@@ -128,10 +225,10 @@ export default async function SupportPage({
                     </span>
                   </div>
 
-                  <h3 className="relative mt-7 text-balance font-display text-[1.6rem] font-medium leading-snug text-ink">
+                  <h3 className="relative mt-7 text-balance font-display text-[1.5rem] font-medium leading-snug text-ink">
                     {link.title}
                   </h3>
-                  <p className="relative mt-3 flex-1 text-[0.9rem] leading-8 text-muted">
+                  <p className="relative mt-3 flex-1 text-[0.92rem] leading-8 text-muted">
                     {link.description}
                   </p>
 
@@ -139,10 +236,10 @@ export default async function SupportPage({
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative mt-7 inline-flex w-fit items-center gap-2.5 rounded-full bg-[color:var(--orbit)] px-5 py-3 text-sm font-semibold text-black transition-all hover:brightness-110"
+                    className="relative mt-7 inline-flex w-fit items-center gap-2.5 rounded-full bg-[color:var(--orbit)] px-5 py-3 text-sm font-semibold text-[color:var(--bg)] transition-all hover:brightness-110"
                   >
                     {link.ctaLabel || t("ctaFallback")}
-                    <ArrowUpRightIcon size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRightOrnamentIcon size={16} className="support-arrow" />
                   </a>
                 </article>
               </Reveal>
@@ -151,51 +248,134 @@ export default async function SupportPage({
         </div>
       </section>
 
-      {/* Transparency */}
-      <section className="container-page py-14 md:py-20" aria-labelledby="transparency-heading">
+      {/* ── 02 · The apps ───────────────────────────────────────────────── */}
+      <section
+        id="apps"
+        className="container-page scroll-mt-24 py-14 md:py-20"
+        aria-labelledby="apps-heading"
+      >
         <Reveal className="max-w-2xl">
-          <span className="eyebrow">03</span>
+          <span className="eyebrow">02 · {t("appsEyebrow")}</span>
           <h2
-            id="transparency-heading"
-            className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
+            id="apps-heading"
+            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
           >
-            {t("transparencyHeading")}
+            {t("appsHeading")}
           </h2>
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-muted">{t("appsIntro")}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {pillars.map((pillar, index) => (
-            <Reveal key={pillar.title} delay={index * 80} className="h-full">
-              <div className="flex h-full flex-col rounded-[1.4rem] border border-line bg-surface p-6 md:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-saffron">
-                    <SparkIcon size={17} />
-                  </span>
-                  <span className="font-mono text-[0.64rem] tracking-[0.2em] text-faint">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-7 font-display text-[1.3rem] font-medium leading-snug text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-[0.88rem] leading-8 text-muted">{pillar.body}</p>
-              </div>
+        <div className="mt-10 flex flex-col gap-7">
+          {APPS.map((app, index) => (
+            <Reveal key={app.id} delay={index * 90}>
+              <AppCard app={app} locale={typedLocale} copy={appCopy} />
             </Reveal>
           ))}
         </div>
+      </section>
 
-        <Reveal className="mt-12" delay={120}>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[1.6rem] border border-line bg-bg-elevated/60 p-7 sm:flex-row sm:items-center md:p-8">
-            <p className="max-w-xl font-display text-lg italic leading-relaxed text-ink-soft md:text-xl">
-              {t("footnote")}
-            </p>
-            <Link
-              href="/"
-              className="group inline-flex w-fit items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-saffron hover:text-saffron"
+      {/* ── 03 · Ziwound ────────────────────────────────────────────────── */}
+      <section
+        id="ziwound"
+        className="container-page scroll-mt-24 py-14 md:py-20"
+        aria-labelledby="ziwound-heading"
+      >
+        <Reveal className="max-w-2xl">
+          <span className="eyebrow">03 · {t("ziwoundEyebrow")}</span>
+          <h2
+            id="ziwound-heading"
+            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
+          >
+            {t("ziwoundHeading")}
+          </h2>
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-muted">{t("ziwoundIntro")}</p>
+        </Reveal>
+
+        <Reveal className="mt-10" delay={90}>
+          <ZiwoundCard copy={ziwoundCopy} />
+        </Reveal>
+      </section>
+
+      {/* ── 04 · Why free ───────────────────────────────────────────────── */}
+      <section className="container-page py-14 md:py-20" aria-labelledby="free-heading">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-5">
+            <span className="eyebrow">04 · {t("freeEyebrow")}</span>
+            <h2
+              id="free-heading"
+              className="mt-4 text-balance font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-ink"
             >
-              {t("backHome")}
-              <ArrowIcon size={15} className="arrow-slide dir-flip" />
-            </Link>
+              {t("freeHeading")}
+            </h2>
+
+            <figure className="relative mt-8 overflow-hidden rounded-[1.7rem] border border-line bg-bg-elevated/60 p-7 md:p-8">
+              <div
+                className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full bg-saffron opacity-[0.12] blur-3xl"
+                aria-hidden="true"
+              />
+              <CornerFlourish
+                corner="end"
+                bottom
+                className="pointer-events-none absolute bottom-3 end-3 h-12 w-12 text-saffron/35"
+              />
+              <QuoteMarkIcon size={34} className="relative text-saffron" />
+              <blockquote className="relative mt-4 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.7] text-ink">
+                {t("freeQuote")}
+              </blockquote>
+            </figure>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7" delay={90}>
+            <ol className="relative space-y-7 border-s border-line ps-7 md:ps-8">
+              {reasons.map((body, index) => (
+                <li key={index} className="relative">
+                  <span
+                    className="absolute -start-[34px] top-[0.95rem] h-1.5 w-1.5 rounded-full bg-saffron shadow-[0_0_10px_var(--saffron)] md:-start-[38px]"
+                    aria-hidden="true"
+                  />
+                  <p className="text-[1rem] leading-9 text-ink-soft">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Closing note ────────────────────────────────────────────────── */}
+      <section className="container-page pb-20 pt-4 md:pb-28">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/60 px-7 py-10 md:px-12 md:py-14">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-80"
+              style={{
+                background:
+                  "radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--saffron) 16%, transparent), transparent 60%), radial-gradient(50% 100% at 0% 100%, color-mix(in srgb, var(--turquoise) 12%, transparent), transparent 60%)",
+              }}
+              aria-hidden="true"
+            />
+            <StarField
+              count={36}
+              seed={1410}
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+            />
+
+            <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+              <div className="max-w-2xl">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-saffron">
+                  <LampIcon size={22} />
+                </span>
+                <p className="mt-5 text-balance font-display text-[clamp(1.3rem,2.4vw,1.9rem)] font-medium leading-[1.7] text-ink">
+                  {t("footnote")}
+                </p>
+              </div>
+              <Link
+                href="/"
+                className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-saffron hover:text-saffron"
+              >
+                {t("backHome")}
+                <ArrowLongIcon size={16} className="arrow-slide dir-flip" />
+              </Link>
+            </div>
           </div>
         </Reveal>
       </section>
