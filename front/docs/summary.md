@@ -20,7 +20,7 @@ guards. `ADMIN_HERO` / `ADMIN_USERS` default on and can be disabled with `=false
 | `/[locale]` | Observatory home: hero + Glimpse Field, six orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
-| `/[locale]/support` | "Keep the lamp lit": philosophy, contribution links (backend with fallback), transparency pillars |
+| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
 | `/[locale]/admin` | Staff dashboard: counts, hero state, quick actions |
 | `/[locale]/admin/{posts,categories,tags}` | Post/taxonomy CRUD; draft preview at `/admin/posts/[id]/preview` |
 | `/[locale]/admin/donations` | Admin-only donation-link CRUD |
@@ -37,7 +37,7 @@ front/
 ├── package.json / tsconfig.json / postcss.config.mjs / vitest.config.mts
 ├── Dockerfile             Standalone production build
 ├── messages/{en,fa,ar}.json
-├── public/                brand-mark.svg, favicon.svg, engraved star-chart portrait (observer-portrait.webp)
+├── public/                brand-mark.svg, favicon.svg, observer-portrait.webp, apps/ (phone shots), projects/ (ziwound-*.webp)
 ├── design/brand/          generate-mark.py, commands.json (VectorCraft batch), shamse.svg/png
 ├── docs/                  plans, prompts, this summary
 └── src/
@@ -56,12 +56,15 @@ front/
     │       ├── not-found.tsx       branded 404
     │       ├── blog/page.tsx       Atlas
     │       ├── blog/[slug]/page.tsx reading view
-    │       └── support/page.tsx    Philosophy + Contribution Links
+    │       └── support/page.tsx    Hero (fanous) · Donate · Apps · Why free · Closing
     ├── components/
     │   ├── chrome/        Header, Footer, ThemeToggle, LocaleSwitcher
     │   ├── home/          Hero, GlimpseField, ObserverIntro, LatestGlimpses, CommonplaceDeck, SupportBand
     │   ├── atlas/         AtlasExplorer
     │   ├── blog/          Sigil, OrbitGlyph/BrandMark, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
+    │   ├── apps/          AppCard, AppShot, AppMarks (Hawraa, hearPath)
+    │   ├── projects/      ZiwoundCard, BrowserShot (desktop browser-framed screenshots)
+    │   ├── support/       HeroLamp, StarField (faint stars), SupportIcons ("Lamps of the Observatory"), Ornament (StarDivider, CornerFlourish)
     │   └── ui/            Reveal, icons (24×24, stroke 1.5, currentColor)
     ├── content/
     │   ├── orbits.ts      five canonical orbits + localization helpers
@@ -159,3 +162,10 @@ brand symbol replaced by the original VectorCraft-drawn Shamse rosette. See
 Admin panel and public per-locale hero wiring landed 2026-12-16 (typecheck, lint, 54 unit tests
 clean; build not re-run in that pass). Remaining polish is tracked in `docs/plans/03-admin-panel.md`
 (optional RHF/Zod layer and live RTL/device QA).
+
+`/support` overhaul landed 2026-12-20: custom SVG fanous hero lamp with a faint `StarField` backdrop
+(replacing khatam border bands and Shamse backdrops), redesigned icon family in `components/support/`,
+donate section moved directly under the hero, transparency section removed, `AppCard`/`AppShot`
+restyled, and revised `support` copy across fa/en/ar (Persian verbatim, English/Arabic casual).
+A **Ziwound** project section (`components/projects/`, `public/projects/ziwound-*.webp`) was added
+after the apps. `pnpm typecheck`, `pnpm lint` and `pnpm test` (56 tests) pass.
