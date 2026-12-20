@@ -41,3 +41,9 @@ Thumbs.db
 
 # ── Ad-hoc / throwaway scripts (never part of the product) ──
 ignore-scripts/
+
+# ── AI agent tooling artifacts (never part of the product) ──
+.workbuddy-ai/
+
+# ── Raw AI-generated source images (product ships the processed asset) ──
+front/public/gemini-01.jpeg
