@@ -8,6 +8,11 @@ export const routing = defineRouting({
   locales: ["en", "fa", "ar"],
   defaultLocale: "fa",
   localePrefix: "as-needed",
+  // Serve the root path in Persian even when the browser's Accept-Language
+  // prefers English. Without this, next-intl redirects `/` to `/en` for such
+  // visitors, making the site appear to default to English. Persian-first is
+  // the product intent; visitors can still switch via the language menu.
+  localeDetection: false,
 });
 
 export type Locale = (typeof routing.locales)[number];
