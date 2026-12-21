@@ -39,7 +39,7 @@ export function AppShot({
       className={`group/shot flex flex-col gap-3 ${featured ? "sm:-translate-y-3" : ""}`.trim()}
       style={style}
     >
-      <div className="relative mx-auto w-full max-w-[210px]">
+      <div className="relative mx-auto w-full sm:max-w-[210px]">
         <div
           className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.6rem] opacity-20 blur-2xl transition-opacity duration-500 group-hover/shot:opacity-40"
           style={{ background: "var(--orbit)" }}
@@ -70,7 +70,7 @@ export function AppShot({
           </div>
         </div>
       </div>
-      <figcaption className="mx-auto flex max-w-[13rem] items-center justify-center gap-1.5 text-center text-[0.78rem] leading-6 text-muted">
+      <figcaption className="mx-auto flex max-w-[17rem] items-center justify-center gap-1.5 text-center text-[0.78rem] leading-6 text-muted sm:max-w-[13rem]">
         <span
           className="h-1 w-1 shrink-0 rounded-full bg-[color:var(--orbit)]"
           aria-hidden="true"

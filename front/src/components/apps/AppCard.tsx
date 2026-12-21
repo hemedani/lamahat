@@ -155,7 +155,7 @@ export function AppCard({ app, locale, copy }: AppCardProps) {
             <span className="eyebrow eyebrow-no-rule text-[0.66rem]">{copy.galleryLabel}</span>
             <span className="h-px flex-1 bg-line" aria-hidden="true" />
           </div>
-          <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-5">
+          <div className="mt-5 grid grid-cols-1 gap-9 sm:grid-cols-3 sm:gap-5">
             {app.shots.map((shot, index) => (
               <AppShot
                 key={index}
