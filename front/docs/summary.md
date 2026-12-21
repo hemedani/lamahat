@@ -58,7 +58,7 @@ front/
     │       ├── blog/[slug]/page.tsx reading view
     │       └── support/page.tsx    Hero (fanous) · Donate · Apps · Why free · Closing
     ├── components/
-    │   ├── chrome/        Header, Footer, ThemeToggle, LocaleSwitcher
+    │   ├── chrome/        Header, Footer, BrandLink, ThemeToggle, LocaleSwitcher
     │   ├── home/          Hero, GlimpseField, ObserverIntro, LatestGlimpses, CommonplaceDeck, SupportBand
     │   ├── atlas/         AtlasExplorer
     │   ├── blog/          Sigil, OrbitGlyph/BrandMark, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
