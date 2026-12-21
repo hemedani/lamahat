@@ -70,7 +70,7 @@ export function AppShot({
           </div>
         </div>
       </div>
-      <figcaption className="mx-auto flex max-w-[17rem] items-center justify-center gap-1.5 text-center text-[0.78rem] leading-6 text-muted sm:max-w-[13rem]">
+      <figcaption className="mx-auto flex max-w-[17rem] items-center justify-center gap-1.5 text-center text-[0.8rem] leading-[var(--lead-body)] text-muted sm:max-w-[13rem]">
         <span
           className="h-1 w-1 shrink-0 rounded-full bg-[color:var(--orbit)]"
           aria-hidden="true"

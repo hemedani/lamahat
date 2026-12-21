@@ -61,7 +61,7 @@ export function AppCard({ app, locale, copy }: AppCardProps) {
 
       <div className="relative p-7 md:p-10">
         {/* Header */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
+        <div className="flex items-start gap-5 sm:items-center">
           <span className="relative grid h-[4.4rem] w-[4.4rem] shrink-0 place-items-center rounded-[1.35rem] border border-line bg-surface text-[color:var(--orbit)]">
             <span
               className="pointer-events-none absolute inset-1.5 rounded-[1rem] border border-dashed border-line"
@@ -72,24 +72,30 @@ export function AppCard({ app, locale, copy }: AppCardProps) {
             </span>
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="font-arabic text-[clamp(1.7rem,3vw,2rem)] font-bold leading-none text-ink">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h3
+                className={`${
+                  /[A-Za-z]/.test(app.wordmark) ? "font-display tracking-tight" : "font-arabic"
+                } text-[clamp(1.7rem,3vw,2rem)] font-bold leading-[1.15] text-ink`}
+              >
                 {app.wordmark}
               </h3>
               {name !== app.wordmark ? (
-                <span className="text-[0.95rem] text-muted">{name}</span>
+                <span className="text-[0.95rem] leading-[var(--lead-subhead)] text-muted">{name}</span>
               ) : null}
+              <span className="chip-label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-muted">
+                <HeartStarIcon size={13} className="text-rose" />
+                {copy.freeLabel}
+              </span>
             </div>
-            <p className="mt-2 text-[0.95rem] text-[color:var(--orbit)]">{tagline}</p>
+            <p className="mt-2 text-[0.95rem] leading-[var(--lead-subhead)] text-[color:var(--orbit)]">
+              {tagline}
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted">
-            <HeartStarIcon size={13} className="text-rose" />
-            {copy.freeLabel}
-          </span>
         </div>
 
         {/* Summary */}
-        <p className="relative mt-6 max-w-3xl text-[0.98rem] leading-9 text-ink-soft">
+        <p className="relative mt-6 max-w-3xl text-base leading-[var(--lead-body)] text-ink-soft">
           {summary}
         </p>
 
@@ -98,9 +104,9 @@ export function AppCard({ app, locale, copy }: AppCardProps) {
           {app.features.map((feature, index) => (
             <li
               key={index}
-              className="flex items-start gap-3 text-[0.9rem] leading-7 text-muted"
+              className="flex items-start gap-3 text-[0.9rem] leading-[var(--lead-body)] text-muted"
             >
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line bg-surface text-[color:var(--orbit)]">
+              <span className="mt-[calc(var(--lead-body)*0.5em_-_10px)] grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line bg-surface text-[color:var(--orbit)]">
                 <CheckStarIcon size={13} />
               </span>
               <span>{pickLocalized(feature, locale)}</span>
@@ -141,7 +147,7 @@ export function AppCard({ app, locale, copy }: AppCardProps) {
               >
                 <StoreBagIcon size={15} />
                 {label}
-                <span className="rounded-full bg-surface px-2 py-0.5 text-[0.62rem] uppercase tracking-[0.12em]">
+                <span className="chip-label rounded-full bg-surface px-2 py-0.5">
                   {copy.comingSoon}
                 </span>
               </span>

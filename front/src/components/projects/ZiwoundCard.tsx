@@ -60,25 +60,30 @@ export function ZiwoundCard({ copy }: { copy: ZiwoundCopy }) {
               <h3 className="font-display text-[clamp(1.7rem,3vw,2rem)] font-bold leading-none tracking-tight text-ink">
                 ZiWound
               </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted">
+              <span className="chip-label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-turquoise" aria-hidden="true" />
                 {copy.live}
               </span>
             </div>
-            <p className="mt-2 text-[0.95rem] text-[color:var(--orbit)]">{copy.tagline}</p>
+            <p className="mt-2 text-[0.95rem] leading-[var(--lead-subhead)] text-[color:var(--orbit)]">
+              {copy.tagline}
+            </p>
           </div>
         </div>
 
         {/* Why it matters */}
-        <p className="relative mt-6 max-w-3xl text-[0.98rem] leading-9 text-ink-soft">
+        <p className="relative mt-6 max-w-3xl text-base leading-[var(--lead-body)] text-ink-soft">
           {copy.summary}
         </p>
 
         {/* Features */}
         <ul className="relative mt-7 grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
           {copy.features.map((feature, index) => (
-            <li key={index} className="flex items-start gap-3 text-[0.9rem] leading-7 text-muted">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line bg-surface text-[color:var(--orbit)]">
+            <li
+              key={index}
+              className="flex items-start gap-3 text-[0.9rem] leading-[var(--lead-body)] text-muted"
+            >
+              <span className="mt-[calc(var(--lead-body)*0.5em_-_10px)] grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line bg-surface text-[color:var(--orbit)]">
                 <CheckStarIcon size={13} />
               </span>
               <span>{feature}</span>
@@ -103,7 +108,7 @@ export function ZiwoundCard({ copy }: { copy: ZiwoundCopy }) {
           >
             {HOST}
           </span>
-          <span className="text-[0.78rem] text-faint">{copy.stack}</span>
+          <span className="text-[0.8rem] leading-[var(--lead-body)] text-faint">{copy.stack}</span>
         </div>
 
         {/* Screenshots */}

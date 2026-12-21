@@ -75,7 +75,7 @@ export function BrowserShot({
           </div>
         </div>
       </div>
-      <figcaption className="flex items-center gap-1.5 text-[0.78rem] leading-6 text-muted">
+      <figcaption className="flex items-center gap-1.5 text-[0.8rem] leading-[var(--lead-body)] text-muted">
         <span
           className="h-1 w-1 shrink-0 rounded-full bg-[color:var(--orbit)]"
           aria-hidden="true"

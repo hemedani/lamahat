@@ -1563,6 +1563,46 @@ html[dir="rtl"] .group:hover .support-arrow {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   Support page — script-aware typography
+   Latin display type can sit tight; Persian/Arabic letters carry dots below
+   and ascenders above, so headings get generous leading and small caps labels
+   drop their tracking (letter-spacing breaks the cursive joins).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.support-page {
+  --lead-hero: 1.05;
+  --lead-heading: 1.12;
+  --lead-subhead: 1.35;
+  --lead-quote: 1.55;
+  --lead-note: 1.45;
+  --lead-body: 1.75;
+}
+
+html[lang="fa"] .support-page,
+html[lang="ar"] .support-page {
+  --lead-hero: 1.42;
+  --lead-heading: 1.5;
+  --lead-subhead: 1.6;
+  --lead-quote: 1.9;
+  --lead-note: 1.8;
+  --lead-body: 2;
+}
+
+.chip-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html[lang="fa"] .chip-label,
+html[lang="ar"] .chip-label {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════════════════════════════════════════ */
 

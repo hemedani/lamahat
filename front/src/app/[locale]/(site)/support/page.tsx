@@ -67,7 +67,7 @@ export default async function SupportPage({
   const reasons = [t("freeBody1"), t("freeBody2"), t("freeBody3")];
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="support-page">
       {/* ── Hero · the lamp ─────────────────────────────────────────────── */}
       <section className="relative overflow-hidden pb-14 pt-28 md:pb-20 md:pt-36">
         <div
@@ -92,11 +92,11 @@ export default async function SupportPage({
                 <LampIcon size={15} className="text-saffron" />
                 {t("eyebrow")}
               </span>
-              <h1 className="mt-7 text-balance font-display text-[clamp(2.5rem,6.4vw,5.2rem)] font-medium leading-[1.08] text-ink">
+              <h1 className="mt-7 text-balance font-display text-[clamp(2.5rem,6.4vw,5.2rem)] font-medium leading-[var(--lead-hero)] text-ink">
                 {t("title")}
               </h1>
               <StarDivider className="mt-8 max-w-md" />
-              <p className="mt-7 max-w-2xl text-[1.02rem] leading-9 text-muted md:text-[1.1rem]">
+              <p className="mt-7 max-w-2xl text-[1.02rem] leading-[var(--lead-body)] text-muted md:text-[1.08rem]">
                 {t("intro")}
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -136,11 +136,11 @@ export default async function SupportPage({
             <span className="eyebrow">01 · {t("donateEyebrow")}</span>
             <h2
               id="donate-heading"
-              className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.16] text-ink"
+              className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[var(--lead-heading)] text-ink"
             >
               {t("donateHeading")}
             </h2>
-            <p className="mt-5 max-w-2xl text-[0.98rem] leading-8 text-muted">{t("donateIntro")}</p>
+            <p className="mt-5 max-w-2xl text-base leading-[var(--lead-body)] text-muted">{t("donateIntro")}</p>
           </div>
         </Reveal>
 
@@ -171,14 +171,14 @@ export default async function SupportPage({
 
             <div className="relative flex flex-col items-start gap-9 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--orbit)]">
+                <span className="chip-label inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[color:var(--orbit)]">
                   <CardStarIcon size={14} />
                   {t("donatePrimaryKicker")}
                 </span>
-                <h3 className="mt-5 font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-snug text-ink">
+                <h3 className="mt-5 text-balance font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-[var(--lead-subhead)] text-ink">
                   {t("donatePrimaryTitle")}
                 </h3>
-                <p className="mt-4 text-[0.96rem] leading-8 text-muted">{t("donatePrimaryBody")}</p>
+                <p className="mt-4 text-[0.95rem] leading-[var(--lead-body)] text-muted">{t("donatePrimaryBody")}</p>
               </div>
               <div className="flex flex-col items-start gap-3">
                 <span
@@ -188,11 +188,11 @@ export default async function SupportPage({
                 >
                   <HeartStarIcon size={16} />
                   {t("donatePrimaryCta")}
-                  <span className="rounded-full bg-saffron/15 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.12em] text-saffron">
+                  <span className="chip-label rounded-full bg-saffron/15 px-2.5 py-1 text-saffron">
                     {t("comingSoon")}
                   </span>
                 </span>
-                <p className="max-w-[16rem] text-[0.78rem] leading-6 text-faint">
+                <p className="max-w-[16rem] text-[0.8rem] leading-[var(--lead-body)] text-faint">
                   {t("donateSoon")}
                 </p>
               </div>
@@ -225,10 +225,10 @@ export default async function SupportPage({
                     </span>
                   </div>
 
-                  <h3 className="relative mt-7 text-balance font-display text-[1.5rem] font-medium leading-snug text-ink">
+                  <h3 className="relative mt-7 text-balance font-display text-[1.5rem] font-medium leading-[var(--lead-subhead)] text-ink">
                     {link.title}
                   </h3>
-                  <p className="relative mt-3 flex-1 text-[0.92rem] leading-8 text-muted">
+                  <p className="relative mt-3 flex-1 text-[0.95rem] leading-[var(--lead-body)] text-muted">
                     {link.description}
                   </p>
 
@@ -258,11 +258,11 @@ export default async function SupportPage({
           <span className="eyebrow">02 · {t("appsEyebrow")}</span>
           <h2
             id="apps-heading"
-            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
+            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[var(--lead-heading)] text-ink"
           >
             {t("appsHeading")}
           </h2>
-          <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-muted">{t("appsIntro")}</p>
+          <p className="mt-4 max-w-xl text-base leading-[var(--lead-body)] text-muted">{t("appsIntro")}</p>
         </Reveal>
 
         <div className="mt-10 flex flex-col gap-7">
@@ -284,11 +284,11 @@ export default async function SupportPage({
           <span className="eyebrow">03 · {t("ziwoundEyebrow")}</span>
           <h2
             id="ziwound-heading"
-            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.12] text-ink"
+            className="mt-4 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[var(--lead-heading)] text-ink"
           >
             {t("ziwoundHeading")}
           </h2>
-          <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-muted">{t("ziwoundIntro")}</p>
+          <p className="mt-4 max-w-xl text-base leading-[var(--lead-body)] text-muted">{t("ziwoundIntro")}</p>
         </Reveal>
 
         <Reveal className="mt-10" delay={90}>
@@ -303,7 +303,7 @@ export default async function SupportPage({
             <span className="eyebrow">04 · {t("freeEyebrow")}</span>
             <h2
               id="free-heading"
-              className="mt-4 text-balance font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-ink"
+              className="mt-4 text-balance font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[var(--lead-heading)] text-ink"
             >
               {t("freeHeading")}
             </h2>
@@ -319,7 +319,7 @@ export default async function SupportPage({
                 className="pointer-events-none absolute bottom-3 end-3 h-12 w-12 text-saffron/35"
               />
               <QuoteMarkIcon size={34} className="relative text-saffron" />
-              <blockquote className="relative mt-4 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.7] text-ink">
+              <blockquote className="relative mt-4 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[var(--lead-quote)] text-ink">
                 {t("freeQuote")}
               </blockquote>
             </figure>
@@ -330,10 +330,10 @@ export default async function SupportPage({
               {reasons.map((body, index) => (
                 <li key={index} className="relative">
                   <span
-                    className="absolute -start-[34px] top-[0.95rem] h-1.5 w-1.5 rounded-full bg-saffron shadow-[0_0_10px_var(--saffron)] md:-start-[38px]"
+                    className="absolute -start-[34px] top-[calc(var(--lead-body)*0.5em_-_3px)] h-1.5 w-1.5 rounded-full bg-saffron shadow-[0_0_10px_var(--saffron)] md:-start-[38px]"
                     aria-hidden="true"
                   />
-                  <p className="text-[1rem] leading-9 text-ink-soft">{body}</p>
+                  <p className="text-base leading-[var(--lead-body)] text-ink-soft">{body}</p>
                 </li>
               ))}
             </ol>
@@ -364,7 +364,7 @@ export default async function SupportPage({
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-saffron">
                   <LampIcon size={22} />
                 </span>
-                <p className="mt-5 text-balance font-display text-[clamp(1.3rem,2.4vw,1.9rem)] font-medium leading-[1.7] text-ink">
+                <p className="mt-5 text-balance font-display text-[clamp(1.3rem,2.4vw,1.9rem)] font-medium leading-[var(--lead-note)] text-ink">
                   {t("footnote")}
                 </p>
               </div>
