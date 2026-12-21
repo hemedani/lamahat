@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { BrandMark } from "@/components/blog/OrbitGlyph";
+import { BrandLink } from "./BrandLink";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -65,7 +66,7 @@ export function Header({ theme = "dark" }: { theme?: Theme }) {
     <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent" data-solid={solid ? "true" : "false"}>
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
         {/* Brand */}
-        <Link href="/" className="group flex items-center gap-3" aria-label="Lamahat — home">
+        <BrandLink className="group flex cursor-pointer items-center gap-3" ariaLabel="Lamahat — home">
           <span className="text-saffron transition-transform duration-700 group-hover:rotate-45">
             <BrandMark size={34} />
           </span>
@@ -75,7 +76,7 @@ export function Header({ theme = "dark" }: { theme?: Theme }) {
               Lamahat
             </span>
           </span>
-        </Link>
+        </BrandLink>
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-1 md:flex" aria-label={t("menu")}>

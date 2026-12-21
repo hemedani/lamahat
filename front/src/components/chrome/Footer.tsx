@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { BrandMark } from "@/components/blog/OrbitGlyph";
+import { BrandLink } from "./BrandLink";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { LOCALE_LABELS } from "@/lib/format";
 
@@ -23,8 +24,8 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="grid gap-12 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <span className="text-saffron">
+            <BrandLink className="group inline-flex cursor-pointer items-center gap-3">
+              <span className="text-saffron transition-transform duration-700 group-hover:rotate-45">
                 <BrandMark size={38} />
               </span>
               <span className="flex items-baseline gap-3">
@@ -33,7 +34,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                   Lamahat
                 </span>
               </span>
-            </Link>
+            </BrandLink>
             <p className="mt-5 max-w-sm text-sm leading-7 text-muted">{t("tagline")}</p>
           </div>
 
