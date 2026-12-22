@@ -111,6 +111,37 @@ export function CardStarIcon({ size, ...props }: IconProps) {
   );
 }
 
+/** Bank façade — Sheba / account-to-account transfer. */
+export function BankIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M3.4 10 12 4.4 20.6 10" />
+      <path d="M5 10.4h14" />
+      <path d="M7 13.2v5.2M10.3 13.2v5.2M13.7 13.2v5.2M17 13.2v5.2" />
+      <path d="M4.8 20.4h14.4" />
+    </svg>
+  );
+}
+
+/** Two overlapping cards — copy to clipboard. */
+export function CopyIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <rect x="8.6" y="8.6" width="11.4" height="11.4" rx="2.6" />
+      <path d="M15.4 8.6V6.4A2.4 2.4 0 0 0 13 4H6.4A2.4 2.4 0 0 0 4 6.4V13a2.4 2.4 0 0 0 2.4 2.4h2.2" />
+    </svg>
+  );
+}
+
+/** Calligraphic check — copied confirmation. */
+export function CheckIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M4.8 12.6c1.7 1.3 3.1 2.9 4.2 4.8 2.5-4.6 5.8-8 10-10.2" />
+    </svg>
+  );
+}
+
 /** Long bead-tailed arrow — buttons and in-page anchors (mirror with `.dir-flip`). */
 export function ArrowLongIcon({ size, ...props }: IconProps) {
   return (

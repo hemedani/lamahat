@@ -7,6 +7,8 @@ import { APPS, type StoreName } from "@/content/apps";
 import { AppCard, type AppCardCopy } from "@/components/apps/AppCard";
 import { ZiwoundCard, type ZiwoundCopy } from "@/components/projects/ZiwoundCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { BankCard } from "@/components/support/BankCard";
+import { CopyField } from "@/components/support/CopyField";
 import { HeroLamp } from "@/components/support/HeroLamp";
 import { CornerFlourish, StarDivider } from "@/components/support/Ornament";
 import { StarField } from "@/components/support/StarField";
@@ -22,6 +24,12 @@ import {
 } from "@/components/support/SupportIcons";
 
 const ACCENTS = ["--saffron", "--turquoise", "--iris", "--rose"] as const;
+
+/* Direct card-to-card / Sheba transfer while the ZarinPal gateway is pending. */
+const BLUBANK_CARD = "6219861494490666";
+const BLUBANK_SHEBA = "IR880560611828007802333001";
+const CARD_GROUPS = ["6219", "8614", "9449", "0666"] as const;
+const SHEBA_GROUPS = ["IR88", "0560", "6118", "2800", "7802", "3330", "01"] as const;
 
 export default async function SupportPage({
   params,
@@ -144,8 +152,75 @@ export default async function SupportPage({
           </div>
         </Reveal>
 
-        {/* Direct donation — ZarinPal gateway lands here */}
-        <Reveal className="mt-10" delay={60}>
+        {/* Direct transfer — BluBank card, live while the gateway is pending */}
+        <Reveal className="mt-10" delay={40}>
+          <div
+            style={{ "--orbit": "var(--turquoise)" } as CSSProperties}
+            className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/70 p-7 md:p-10 lg:p-12"
+          >
+            <div
+              className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full opacity-[0.14] blur-3xl"
+              style={{ background: "var(--orbit)" }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 -start-20 h-64 w-64 rounded-full bg-saffron opacity-[0.09] blur-3xl"
+              aria-hidden="true"
+            />
+            <CornerFlourish
+              corner="start"
+              className="pointer-events-none absolute start-4 top-7 h-16 w-16 text-saffron/40"
+            />
+            <CornerFlourish
+              corner="end"
+              bottom
+              className="pointer-events-none absolute bottom-4 end-4 h-16 w-16 text-saffron/30"
+            />
+
+            <div className="relative">
+              <div className="max-w-2xl">
+                <span className="chip-label inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[color:var(--orbit)]">
+                  <CardStarIcon size={14} />
+                  {t("cardKicker")}
+                </span>
+                <h3 className="mt-5 text-balance font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-[var(--lead-subhead)] text-ink">
+                  {t("cardTitle")}
+                </h3>
+                <p className="mt-4 text-[0.95rem] leading-[var(--lead-body)] text-muted">{t("cardBody")}</p>
+              </div>
+
+              <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="lg:col-span-5">
+                  <BankCard bank={t("cardBank")} caption={t("cardCaption")} groups={CARD_GROUPS} />
+                </div>
+
+                <div className="flex flex-col gap-4 lg:col-span-7">
+                  <CopyField
+                    label={t("cardNumberLabel")}
+                    value={BLUBANK_CARD}
+                    groups={CARD_GROUPS}
+                    copyLabel={t("cardCopy")}
+                    copiedLabel={t("cardCopied")}
+                    icon="card"
+                    emphasis="primary"
+                  />
+                  <CopyField
+                    label={t("cardShebaLabel")}
+                    value={BLUBANK_SHEBA}
+                    groups={SHEBA_GROUPS}
+                    copyLabel={t("cardCopy")}
+                    copiedLabel={t("cardCopied")}
+                    icon="bank"
+                  />
+                  <p className="text-[0.85rem] leading-[var(--lead-body)] text-faint">{t("cardHint")}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Online gateway — ZarinPal lands here once approved */}
+        <Reveal className="mt-5" delay={60}>
           <div
             style={{ "--orbit": "var(--rose)" } as CSSProperties}
             className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/70 p-7 md:p-10 lg:p-12"
