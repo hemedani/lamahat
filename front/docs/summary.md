@@ -20,7 +20,7 @@ guards. `ADMIN_HERO` / `ADMIN_USERS` default on and can be disabled with `=false
 | `/[locale]` | Observatory home: hero + Glimpse Field, six orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
-| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
+| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (BluBank card-to-card panel with copyable card/Sheba + ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
 | `/[locale]/admin` | Staff dashboard: counts, hero state, quick actions |
 | `/[locale]/admin/{posts,categories,tags}` | Post/taxonomy CRUD; draft preview at `/admin/posts/[id]/preview` |
 | `/[locale]/admin/donations` | Admin-only donation-link CRUD |
@@ -64,7 +64,7 @@ front/
     │   ├── blog/          Sigil, OrbitGlyph/BrandMark, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
     │   ├── apps/          AppCard, AppShot, AppMarks (Hawraa, hearPath)
     │   ├── projects/      ZiwoundCard, BrowserShot (desktop browser-framed screenshots)
-    │   ├── support/       HeroLamp, StarField (faint stars), SupportIcons ("Lamps of the Observatory"), Ornament (StarDivider, CornerFlourish)
+    │   ├── support/       HeroLamp, StarField (faint stars), SupportIcons ("Lamps of the Observatory"), Ornament (StarDivider, CornerFlourish), BankCard + CopyField (BluBank transfer panel)
     │   └── ui/            Reveal, icons (24×24, stroke 1.5, currentColor)
     ├── content/
     │   ├── orbits.ts      five canonical orbits + localization helpers
@@ -168,4 +168,7 @@ clean; build not re-run in that pass). Remaining polish is tracked in `docs/plan
 donate section moved directly under the hero, transparency section removed, `AppCard`/`AppShot`
 restyled, and revised `support` copy across fa/en/ar (Persian verbatim, English/Arabic casual).
 A **Ziwound** project section (`components/projects/`, `public/projects/ziwound-*.webp`) was added
-after the apps. `pnpm typecheck`, `pnpm lint` and `pnpm test` (56 tests) pass.
+after the apps. A **BluBank card-to-card panel** (`components/support/BankCard.tsx` + `CopyField.tsx`,
+`--blu-*` tokens and `.bank-card*` CSS) sits above the ZarinPal gateway panel while the gateway awaits
+approval; its card / Sheba numbers copy in one click. `pnpm typecheck`, `pnpm lint` and `pnpm test`
+(56 tests) pass.
