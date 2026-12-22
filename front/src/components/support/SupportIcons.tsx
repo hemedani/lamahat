@@ -123,6 +123,16 @@ export function BankIcon({ size, ...props }: IconProps) {
   );
 }
 
+/** Bust with a star bead — card holder. */
+export function UserIcon({ size, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <circle cx="12" cy="8.2" r="3.5" />
+      <path d="M5.2 19.6c.8-3.5 3.4-5.6 6.8-5.6s6 2.1 6.8 5.6" />
+    </svg>
+  );
+}
+
 /** Two overlapping cards — copy to clipboard. */
 export function CopyIcon({ size, ...props }: IconProps) {
   return (

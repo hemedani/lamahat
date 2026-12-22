@@ -11,6 +11,7 @@
 interface BankCardProps {
   bank: string;
   caption: string;
+  holder: string;
   groups: readonly string[];
   className?: string;
 }
@@ -18,13 +19,13 @@ interface BankCardProps {
 const STAR_BEADS: ReadonlyArray<{ x: number; y: number; r: number; o: number }> = [
   { x: 306, y: 74, r: 1.2, o: 0.55 },
   { x: 392, y: 86, r: 1, o: 0.45 },
-  { x: 330, y: 150, r: 0.9, o: 0.4 },
-  { x: 376, y: 182, r: 1.3, o: 0.55 },
+  { x: 322, y: 128, r: 0.9, o: 0.4 },
+  { x: 384, y: 186, r: 1.3, o: 0.55 },
   { x: 252, y: 58, r: 0.9, o: 0.4 },
   { x: 404, y: 138, r: 0.8, o: 0.35 },
 ];
 
-export function BankCard({ bank, caption, groups, className = "" }: BankCardProps) {
+export function BankCard({ bank, caption, holder, groups, className = "" }: BankCardProps) {
   const latinWordmark = /[A-Za-z]/.test(bank);
 
   return (
@@ -45,7 +46,7 @@ export function BankCard({ bank, caption, groups, className = "" }: BankCardProp
           <circle cx="430" cy="271" r="116" strokeDasharray="2.5 9" />
           <circle cx="430" cy="271" r="154" strokeDasharray="1.5 9" opacity="0.8" />
         </g>
-        <g transform="translate(356 108) scale(0.8)" fill="rgba(232, 182, 101, 0.5)">
+        <g transform="translate(358 148) scale(0.72)" fill="rgba(232, 182, 101, 0.5)">
           <path d="M0-8.6c.8 5.4 3.2 7.8 8.6 8.6-5.4.8-7.8 3.2-8.6 8.6-.8-5.4-3.2-7.8-8.6-8.6 5.4-.8 7.8-3.2 8.6-8.6Z" />
         </g>
         {STAR_BEADS.map((star) => (
@@ -100,8 +101,8 @@ export function BankCard({ bank, caption, groups, className = "" }: BankCardProp
           </svg>
         </div>
 
-        {/* Chip */}
-        <div>
+        {/* Chip + caption */}
+        <div className="flex items-center justify-between gap-3">
           <svg
             viewBox="0 0 46 34"
             fill="none"
@@ -131,16 +132,19 @@ export function BankCard({ bank, caption, groups, className = "" }: BankCardProp
             />
             <path d="M12 6.5 13.4 3h19.2L34 6.5Z" fill="rgba(255, 255, 255, 0.16)" />
           </svg>
+          <span className="font-display text-[0.68rem] font-medium text-[color:var(--blu-ink-soft)] sm:text-[0.74rem]">
+            {caption}
+          </span>
         </div>
 
-        {/* Card number + caption */}
+        {/* Card number + holder + currency */}
         <div>
           <p className="bank-card-number font-mono text-[clamp(0.9rem,3.9vw,1.5rem)] font-medium leading-none tracking-[0.04em]">
             {groups.join(" ")}
           </p>
-          <div className="mt-3 flex items-center justify-between gap-3 sm:mt-3.5">
-            <span className="font-display text-[0.68rem] font-medium text-[color:var(--blu-ink-soft)] sm:text-[0.74rem]">
-              {caption}
+          <div className="mt-2.5 flex items-center justify-between gap-3 sm:mt-3.5">
+            <span className="font-arabic text-[0.76rem] font-semibold leading-none text-[color:var(--blu-ink)] sm:text-[0.9rem]">
+              {holder}
             </span>
             <span className="font-mono text-[0.56rem] font-medium uppercase tracking-[0.22em] text-[color:var(--blu-ink-soft)] sm:text-[0.6rem]">
               IRR
