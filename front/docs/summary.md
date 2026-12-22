@@ -20,7 +20,7 @@ guards. `ADMIN_HERO` / `ADMIN_USERS` default on and can be disabled with `=false
 | `/[locale]` | Observatory home: hero + Glimpse Field, six orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
-| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (BluBank card-to-card panel with copyable card/Sheba + ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
+| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (Persian-only BluBank card-to-card panel with card holder + copyable card/Sheba, ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
 | `/[locale]/admin` | Staff dashboard: counts, hero state, quick actions |
 | `/[locale]/admin/{posts,categories,tags}` | Post/taxonomy CRUD; draft preview at `/admin/posts/[id]/preview` |
 | `/[locale]/admin/donations` | Admin-only donation-link CRUD |
@@ -170,5 +170,6 @@ restyled, and revised `support` copy across fa/en/ar (Persian verbatim, English/
 A **Ziwound** project section (`components/projects/`, `public/projects/ziwound-*.webp`) was added
 after the apps. A **BluBank card-to-card panel** (`components/support/BankCard.tsx` + `CopyField.tsx`,
 `--blu-*` tokens and `.bank-card*` CSS) sits above the ZarinPal gateway panel while the gateway awaits
-approval; its card / Sheba numbers copy in one click. `pnpm typecheck`, `pnpm lint` and `pnpm test`
+approval — Persian locale only — showing the card holder name and one-click copy for the card / Sheba
+numbers. `pnpm typecheck`, `pnpm lint` and `pnpm test`
 (56 tests) pass.
