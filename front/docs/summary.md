@@ -20,7 +20,7 @@ guards. `ADMIN_HERO` / `ADMIN_USERS` default on and can be disabled with `=false
 | `/[locale]` | Observatory home: hero + Glimpse Field, six orbits, latest glimpses, Atlas preview, Commonplace Deck, support band |
 | `/[locale]/blog` | The Atlas: interactive constellation map, search + orbit filters, selected-glimpse panel, full catalogue (`?orbit=` deep-link supported) |
 | `/[locale]/blog/[slug]` | Reading view: sigil hero, parsed article body, reading rail (TOC + progress + copy link), related posts, prev/next, JSON-LD |
-| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (Persian-only BluBank card-to-card panel with card holder + copyable card/Sheba, ZarinPal "coming soon" + backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
+| `/[locale]/support` | "Keep the lamp lit": hero with SVG fanous, donate panel (Daramet online gateway with preset WebIntent amounts + custom amount + live totals, Persian-only BluBank card-to-card panel with card holder + copyable card/Sheba, backend contribution links with fallback), free-app showcase (Hawraa, hearPath), Ziwound project showcase (browser shots of ziwound.com), editorial "why free" timeline, closing band |
 | `/[locale]/admin` | Staff dashboard: counts, hero state, quick actions |
 | `/[locale]/admin/{posts,categories,tags}` | Post/taxonomy CRUD; draft preview at `/admin/posts/[id]/preview` |
 | `/[locale]/admin/donations` | Admin-only donation-link CRUD |
@@ -64,7 +64,7 @@ front/
     │   ├── blog/          Sigil, OrbitGlyph/BrandMark, OrbitBadge, GlimpseCard, ArticleBody, ReadingRail
     │   ├── apps/          AppCard, AppShot, AppMarks (Hawraa, hearPath)
     │   ├── projects/      ZiwoundCard, BrowserShot (desktop browser-framed screenshots)
-    │   ├── support/       HeroLamp, StarField (faint stars), SupportIcons ("Lamps of the Observatory"), Ornament (StarDivider, CornerFlourish), BankCard + CopyField (BluBank transfer panel)
+    │   ├── support/       HeroLamp, StarField (faint stars), SupportIcons ("Lamps of the Observatory"), Ornament (StarDivider, CornerFlourish), DarametPanel + DarametCustomAmount (online gateway), BankCard + CopyField (BluBank transfer panel)
     │   └── ui/            Reveal, icons (24×24, stroke 1.5, currentColor)
     ├── content/
     │   ├── orbits.ts      five canonical orbits + localization helpers
@@ -72,6 +72,7 @@ front/
     │   └── commonplaces.ts Ayah / Verse / Proof / Code fragments
     ├── lib/
     │   ├── api.ts         AppApi — server-only Lesan channel (POST /lesan)
+    │   ├── daramet.ts     Daramet WebIntent URLs + read-only stats API (DARAMET_API_KEY)
     │   ├── actions.ts     "use server" actions with graceful fallbacks
     │   ├── content.ts     server-side repository (backend-first, curated fallback)
     │   ├── markdown.ts    dependency-free article AST parser
@@ -173,3 +174,12 @@ after the apps. A **BluBank card-to-card panel** (`components/support/BankCard.t
 approval — Persian locale only — showing the card holder name and one-click copy for the card / Sheba
 numbers. `pnpm typecheck`, `pnpm lint` and `pnpm test`
 (56 tests) pass.
+
+Daramet donation gateway landed 2026-12-26: `/support` now leads with a Daramet online-gateway panel
+(`DarametPanel` + `DarametCustomAmount`, `src/lib/daramet.ts`). Preset amounts (50k / 100k / 200k / 500k
+Toman) are plain WebIntent links (`https://daramet.com/lamahat?webintent&donate=<toman>`) that open
+Daramet's payment flow with the amount pre-filled; a custom-amount form does the same client-side.
+Live totals come from the read-only Daramet API (`GET /api/v2/Total`, `Authorization: DARAMET_API_KEY`,
+5-minute revalidate, hidden when the key is missing/unreachable). The BluBank card panel sits below it
+and the ZarinPal "coming soon" panel was removed. `pnpm typecheck`, `pnpm lint`, `pnpm test` (15 files,
+63 tests) pass.
