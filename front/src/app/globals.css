@@ -1646,6 +1646,54 @@ html[dir="rtl"] .group:hover .support-arrow {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   Support page — Daramet online gateway
+   Amount tiles carry a quiet diagonal sheen on hover (mirrors the bank card's
+   sheen, RTL-aware); the "how it works" slip gets a soft orbit-tinted wash.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.donate-amount {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.donate-amount::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--orbit) 20%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .donate-amount::before {
+  transform: translateX(130%);
+}
+
+@media (hover: hover) {
+  .donate-amount:hover::before {
+    transform: translateX(130%);
+  }
+  html[dir="rtl"] .donate-amount:hover::before {
+    transform: translateX(-130%);
+  }
+}
+
+.donate-slip {
+  background:
+    radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--orbit) 13%, transparent), transparent 62%),
+    radial-gradient(90% 90% at 0% 100%, color-mix(in srgb, var(--saffron) 8%, transparent), transparent 60%),
+    var(--surface);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    Support page — script-aware typography
    Latin display type can sit tight; Persian/Arabic letters carry dots below
    and ascenders above, so headings get generous leading and small caps labels

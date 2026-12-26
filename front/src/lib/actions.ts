@@ -1,6 +1,7 @@
 "use server";
 
 import { AppApi, type BackendLocale, type BlogPostDTO, type DonationLinkDTO } from "./api";
+import { fetchDarametStats, type DarametStats } from "./daramet";
 import { pickLocalized } from "@/content/orbits";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedText, SupportLink } from "@/types/content";
@@ -131,7 +132,14 @@ export async function getDonationLinks(locale: Locale): Promise<SupportLink[]> {
   try {
     const rows = await AppApi.donationLinks.gets({ page: 1, limit: 50 });
     const mapped = (Array.isArray(rows) ? rows : [])
-      .filter((link: DonationLinkDTO) => link && typeof link.url === "string" && link.url.length > 0)
+      // The dedicated Daramet gateway panel covers Daramet; keep cards for other providers.
+      .filter(
+        (link: DonationLinkDTO) =>
+          link &&
+          typeof link.url === "string" &&
+          link.url.length > 0 &&
+          link.provider?.toLowerCase() !== "daramet",
+      )
       .map((link: DonationLinkDTO) => ({
         key: link.key,
         url: link.url,
@@ -149,5 +157,24 @@ export async function getDonationLinks(locale: Locale): Promise<SupportLink[]> {
       );
     }
     return FALLBACK_LINKS[locale];
+  }
+}
+
+/**
+ * Live Daramet donation totals for `/support`, read server-side with
+ * `DARAMET_API_KEY` (never exposed to the client). Null when the key is
+ * missing or the API is unreachable, so the page simply hides the stats block.
+ */
+export async function getDarametStats(): Promise<DarametStats | null> {
+  try {
+    return await fetchDarametStats();
+  } catch (error: unknown) {
+    if (process.env.NODE_ENV !== "test") {
+      console.warn(
+        "[lamahat] daramet stats unavailable:",
+        error instanceof Error ? error.message : error,
+      );
+    }
+    return null;
   }
 }

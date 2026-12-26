@@ -2,13 +2,22 @@ import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getDonationLinks } from "@/lib/actions";
+import { getDarametStats, getDonationLinks } from "@/lib/actions";
+import {
+  DARAMET_DEFAULT_AMOUNTS,
+  DARAMET_MIN_AMOUNT,
+  DARAMET_PAGE_URL,
+  DARAMET_WEBINTENT_PREFIX,
+  darametDonateHref,
+} from "@/lib/daramet";
+import { formatNumber } from "@/lib/format";
 import { APPS, type StoreName } from "@/content/apps";
 import { AppCard, type AppCardCopy } from "@/components/apps/AppCard";
 import { ZiwoundCard, type ZiwoundCopy } from "@/components/projects/ZiwoundCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { BankCard } from "@/components/support/BankCard";
 import { CopyField } from "@/components/support/CopyField";
+import { DarametPanel, type DarametPanelCopy } from "@/components/support/DarametPanel";
 import { HeroLamp } from "@/components/support/HeroLamp";
 import { CornerFlourish, StarDivider } from "@/components/support/Ornament";
 import { StarField } from "@/components/support/StarField";
@@ -42,9 +51,43 @@ export default async function SupportPage({
   setRequestLocale(typedLocale);
 
   const t = await getTranslations({ locale: typedLocale, namespace: "support" });
-  const links = await getDonationLinks(typedLocale);
+  const [links, darametStats] = await Promise.all([
+    getDonationLinks(typedLocale),
+    getDarametStats(),
+  ]);
   /* The BluBank card-to-card panel is Persian-only. */
   const showCard = typedLocale === "fa";
+
+  const darametAmounts = DARAMET_DEFAULT_AMOUNTS.map((amount) => ({
+    amount,
+    label: formatNumber(amount, typedLocale),
+    href: darametDonateHref(amount),
+  }));
+  const darametCopy: DarametPanelCopy = {
+    kicker: t("darametKicker"),
+    title: t("darametTitle"),
+    body: t("darametBody"),
+    amountsLabel: t("darametAmountsLabel"),
+    unit: t("darametAmountUnit"),
+    directNote: t("darametDirectNote"),
+    howTitle: t("darametHowTitle"),
+    via: t("darametVia"),
+    step1: t("darametStep1"),
+    step2: t("darametStep2"),
+    step3: t("darametStep3"),
+    trust1: t("darametTrust1"),
+    trust2: t("darametTrust2"),
+    trust3: t("darametTrust3"),
+    statsTotal: t("darametStatsTotal"),
+    statsSupporters: t("darametStatsSupporters"),
+    statsEmpty: t("darametStatsEmpty"),
+    pageCta: t("darametPageCta"),
+    customLabel: t("darametCustomLabel"),
+    customPlaceholder: t("darametCustomPlaceholder"),
+    customCta: t("darametCustomCta"),
+    customHint: t("darametCustomHint"),
+  };
+  const customHrefPrefix = DARAMET_WEBINTENT_PREFIX;
 
   const storeNames: Record<StoreName, string> = {
     bazaar: t("storeBazaar"),
@@ -155,9 +198,22 @@ export default async function SupportPage({
           </div>
         </Reveal>
 
-        {/* Direct transfer — BluBank card (Persian-only) while the gateway is pending */}
+        {/* Online gateway — Daramet (preset amounts open WebIntent direct payment) */}
+        <Reveal className="mt-10" delay={40}>
+          <DarametPanel
+            locale={typedLocale}
+            copy={darametCopy}
+            amounts={darametAmounts}
+            stats={darametStats}
+            customHrefPrefix={customHrefPrefix}
+            minAmount={DARAMET_MIN_AMOUNT}
+            pageUrl={DARAMET_PAGE_URL}
+          />
+        </Reveal>
+
+        {/* Direct transfer — BluBank card (Persian-only) as a no-gateway alternative */}
         {showCard ? (
-          <Reveal className="mt-10" delay={40}>
+          <Reveal className="mt-5" delay={60}>
             <div
               style={{ "--orbit": "var(--turquoise)" } as CSSProperties}
               className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/70 p-7 md:p-10 lg:p-12"
@@ -238,62 +294,6 @@ export default async function SupportPage({
             </div>
           </Reveal>
         ) : null}
-
-        {/* Online gateway — ZarinPal lands here once approved */}
-        <Reveal className={showCard ? "mt-5" : "mt-10"} delay={60}>
-          <div
-            style={{ "--orbit": "var(--rose)" } as CSSProperties}
-            className="relative overflow-hidden rounded-[2rem] border border-line bg-bg-elevated/70 p-7 md:p-10 lg:p-12"
-          >
-            <div
-              className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full opacity-[0.14] blur-3xl"
-              style={{ background: "var(--orbit)" }}
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 -start-20 h-64 w-64 rounded-full bg-saffron opacity-[0.09] blur-3xl"
-              aria-hidden="true"
-            />
-            <CornerFlourish
-              corner="start"
-              className="pointer-events-none absolute start-4 top-7 h-16 w-16 text-saffron/40"
-            />
-            <CornerFlourish
-              corner="end"
-              bottom
-              className="pointer-events-none absolute bottom-4 end-4 h-16 w-16 text-saffron/30"
-            />
-
-            <div className="relative flex flex-col items-start gap-9 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl">
-                <span className="chip-label inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[color:var(--orbit)]">
-                  <CardStarIcon size={14} />
-                  {t("donatePrimaryKicker")}
-                </span>
-                <h3 className="mt-5 text-balance font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-[var(--lead-subhead)] text-ink">
-                  {t("donatePrimaryTitle")}
-                </h3>
-                <p className="mt-4 text-[0.95rem] leading-[var(--lead-body)] text-muted">{t("donatePrimaryBody")}</p>
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                <span
-                  aria-disabled="true"
-                  title={t("donateSoon")}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-dashed border-line-strong bg-surface px-6 py-3.5 text-sm font-semibold text-faint"
-                >
-                  <HeartStarIcon size={16} />
-                  {t("donatePrimaryCta")}
-                  <span className="chip-label rounded-full bg-saffron/15 px-2.5 py-1 text-saffron">
-                    {t("comingSoon")}
-                  </span>
-                </span>
-                <p className="max-w-[16rem] text-[0.8rem] leading-[var(--lead-body)] text-faint">
-                  {t("donateSoon")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
 
         {/* Other contribution links */}
         <div className="mt-6 grid gap-5 md:grid-cols-2">
