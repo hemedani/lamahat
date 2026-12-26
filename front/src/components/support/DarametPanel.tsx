@@ -122,6 +122,8 @@ export function DarametPanel({
                 <a
                   key={option.amount}
                   href={option.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="donate-amount group flex flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--orbit)] hover:shadow-[0_20px_44px_-26px_var(--orbit)]"
                 >
                   <ArrowUpRightOrnamentIcon

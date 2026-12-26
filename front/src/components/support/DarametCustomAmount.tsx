@@ -77,7 +77,15 @@ export function DarametCustomAmount({
       onSubmit={handleSubmit}
       className="mt-5 rounded-2xl border border-line bg-surface p-4 sm:p-5"
     >
-      <a ref={linkRef} href={target} className="sr-only" aria-hidden="true" tabIndex={-1}>
+      <a
+        ref={linkRef}
+        href={target}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sr-only"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
         Daramet
       </a>
       <label htmlFor={inputId} className="block text-[0.84rem] font-medium text-muted">
